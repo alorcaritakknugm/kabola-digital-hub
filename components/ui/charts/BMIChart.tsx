@@ -123,9 +123,9 @@ export default function BMIChart() {
                 labelLine={false}
                 label={renderCustomLabel}
                 isAnimationActive={false}
-                onClick={(data) =>
+                onClick={(_, i) =>
                   setActiveSegment(
-                    activeSegment?.name === data.name ? null : data
+                    activeSegment?.name === bmiData[i].name ? null : bmiData[i]
                   )
                 }
               >

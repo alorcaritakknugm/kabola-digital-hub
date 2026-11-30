@@ -123,7 +123,7 @@ export default function LivestockChart() {
               dataKey={activeAnimal}
               radius={[6, 6, 0, 0]}
               label={<CustomLabel />}
-              onMouseEnter={(d) => setActiveBar(d.year)}
+              onMouseEnter={(_, i) => setActiveBar(data[i].year)}
               onMouseLeave={() => setActiveBar(null)}
               animationDuration={1000}
             >

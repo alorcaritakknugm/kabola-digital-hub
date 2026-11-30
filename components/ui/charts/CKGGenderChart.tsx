@@ -112,8 +112,8 @@ export default function CKGGenderChart() {
                 labelLine={false}
                 label={renderCustomLabel}
                 isAnimationActive={false}
-                onClick={(d) =>
-                  setActiveSegment(activeSegment?.name === d.name ? null : d)
+                onClick={(_, i) =>
+                  setActiveSegment(activeSegment?.name === data[i].name ? null : data[i])
                 }
               >
                 {data.map((entry, index) => (

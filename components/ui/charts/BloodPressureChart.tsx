@@ -128,7 +128,7 @@ export default function BloodPressureChart() {
               dataKey="jumlah"
               radius={[6, 6, 0, 0]}
               label={<CustomLabel />}
-              onMouseEnter={(data) => setActiveBar(data.kategori)}
+              onMouseEnter={(_, i) => setActiveBar(bpData[i].kategori)}
               onMouseLeave={() => setActiveBar(null)}
             >
               {bpData.map((entry, index) => (

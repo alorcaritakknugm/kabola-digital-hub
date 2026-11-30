@@ -124,7 +124,7 @@ export default function AgeChart() {
               dataKey="frekuensi"
               radius={[6, 6, 0, 0]}
               label={<CustomLabel />}
-              onMouseEnter={(d) => setActiveBar(d.range)}
+              onMouseEnter={(_, i) => setActiveBar(ageData[i].range)}
               onMouseLeave={() => setActiveBar(null)}
             >
               {ageData.map((entry, index) => (

@@ -116,7 +116,7 @@ export default function ReligionChart() {
                 strokeWidth={2}
                 labelLine={false}
                 label={renderCustomLabel}
-                onClick={(data) => setActiveItem(activeItem?.name === data.name ? null : data)}
+                onClick={(_, i) => setActiveItem(activeItem?.name === religionData[i].name ? null : religionData[i])}
                 onMouseEnter={(_, index) => setActiveItem(religionData[index])}
                 onMouseLeave={() => setActiveItem(null)}
               >

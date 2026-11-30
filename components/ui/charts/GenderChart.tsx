@@ -115,7 +115,7 @@ export default function GenderChart() {
                 strokeWidth={2}
                 labelLine={false}
                 label={renderCustomLabel}
-                onClick={(data) => setActiveSegment(activeSegment?.name === data.name ? null : data)}
+                onClick={(_, i) => setActiveSegment(activeSegment?.name === genderData[i].name ? null : genderData[i])}
                 onMouseEnter={(_, index) => setActiveSegment(genderData[index])}
                 onMouseLeave={() => setActiveSegment(null)}
               >

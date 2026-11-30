@@ -127,7 +127,7 @@ export default function CKGDemografisChart() {
                     dataKey="value" stroke="#fff" strokeWidth={2}
                     labelLine={false} label={renderPieLabel}
                     isAnimationActive={false}
-                    onClick={(d) => setActiveGender(activeGender?.name === d.name ? null : d)}
+                    onClick={(_, i) => setActiveGender(activeGender?.name === genderData[i].name ? null : genderData[i])}
                   >
                     {genderData.map((entry, i) => (
                       <Cell key={i} fill={entry.color} className="cursor-pointer hover:opacity-85" />
@@ -192,7 +192,7 @@ export default function CKGDemografisChart() {
                   allowDecimals={false} />
                 <BarTooltip content={<AgeTooltip />} cursor={{ fill: "rgba(25,141,141,0.07)" }} />
                 <Bar dataKey="frekuensi" radius={[5, 5, 0, 0]} label={<BarLabel />}
-                  onMouseEnter={(d) => setActiveAge(d.range)}
+                  onMouseEnter={(_, i) => setActiveAge(ageData[i].range)}
                   onMouseLeave={() => setActiveAge(null)}>
                   {ageData.map((entry, i) => (
                     <Cell key={i} fill="#198D8D"

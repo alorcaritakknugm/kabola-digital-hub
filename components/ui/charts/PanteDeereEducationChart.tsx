@@ -120,7 +120,7 @@ export default function PanteDeereEducationChart() {
                 strokeWidth={2}
                 labelLine={false}
                 label={renderCustomLabel}
-                onClick={(data) => setActiveItem(activeItem?.level === data.level ? null : data)}
+                onClick={(_, i) => setActiveItem(activeItem?.level === panteDeereEduData[i].level ? null : panteDeereEduData[i])}
                 onMouseEnter={(_, index) => setActiveItem(panteDeereEduData[index])}
                 onMouseLeave={() => setActiveItem(null)}
               >

@@ -155,7 +155,7 @@ export default function JobChart() {
                 radius={[0, 6, 6, 0]}
                 barSize={16}
                 fill="#198D8D"
-                onClick={(data) => setSelectedJob(selectedJob?.job === data.job ? null : data)}
+                onClick={(_, i) => setSelectedJob(selectedJob?.job === filteredData[i].job ? null : filteredData[i])}
               />
             </BarChart>
           </ResponsiveContainer>
