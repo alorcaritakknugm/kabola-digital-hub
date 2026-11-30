@@ -6,8 +6,8 @@ import { projectId, dataset } from './sanity/env';
 
 export default defineConfig({
   basePath: '/studio',
-  projectId: 'xsj3gs4e',
-  dataset: 'production',
+  projectId,
+  dataset,
   title: 'Kabola Digital Hub Studio',
 
   plugins: [
