@@ -7,6 +7,8 @@ import {
   Cell,
   Tooltip,
   ResponsiveContainer,
+  type PieLabelRenderProps,
+  type TooltipContentProps,
 } from "recharts";
 import { motion } from "framer-motion";
 import { Percent, Hash } from "lucide-react";
@@ -30,7 +32,7 @@ export default function PanteDeereEducationChart() {
   const [activeItem, setActiveItem] = useState<PanteDeereEduItem | null>(null);
   const [viewMode, setViewMode] = useState<"percent" | "count">("percent");
 
-  const CustomTooltip = ({ active, payload }: any) => {
+  const CustomTooltip = ({ active, payload }: TooltipContentProps) => {
     if (active && payload && payload.length) {
       const data: PanteDeereEduItem = payload[0].payload;
       return (
@@ -48,7 +50,7 @@ export default function PanteDeereEducationChart() {
     return null;
   };
 
-  const renderCustomLabel = ({ cx, cy, midAngle, innerRadius, outerRadius, percent, index }: any) => {
+  const renderCustomLabel = ({ cx, cy, midAngle = 0, innerRadius, outerRadius, percent = 0, index }: PieLabelRenderProps) => {
     if (percent < 0.05) return null;
     const RADIAN = Math.PI / 180;
     const radius = innerRadius + (outerRadius - innerRadius) * 0.5;
@@ -132,7 +134,7 @@ export default function PanteDeereEducationChart() {
                   />
                 ))}
               </Pie>
-              <Tooltip content={<CustomTooltip />} />
+              <Tooltip content={CustomTooltip} />
             </PieChart>
           </ResponsiveContainer>
         </div>

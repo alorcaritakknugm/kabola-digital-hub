@@ -1,9 +1,11 @@
-export default {
+import { defineField, defineType } from 'sanity'
+
+export const profilDesa = defineType({
   name: 'profilDesa',
   title: 'Profil Desa / Kelurahan',
   type: 'document',
   fields: [
-    {
+    defineField({
       name: 'tipe',
       title: 'Tipe Wilayah',
       type: 'string',
@@ -15,23 +17,23 @@ export default {
         ],
         layout: 'radio',
       },
-      validation: (Rule: any) => Rule.required(),
-    },
-    {
+      validation: (Rule) => Rule.required(),
+    }),
+    defineField({
       name: 'judul',
       title: 'Nama Wilayah',
       type: 'string',
       description: 'Tampil sebagai judul halaman hero. Contoh: Kelurahan Kabola, Desa Pante Deere.',
-      validation: (Rule: any) => Rule.required(),
-    },
-    {
+      validation: (Rule) => Rule.required(),
+    }),
+    defineField({
       name: 'konten',
       title: 'Deskripsi / Sejarah',
       type: 'text',
       rows: 8,
       description: 'Teks deskripsi utama wilayah. Tampil di bagian "Sekilas Tentang..." dalam halaman profil. Gunakan baris baru (Enter) untuk membuat paragraf baru.',
-    },
-    {
+    }),
+    defineField({
       name: 'potensi',
       title: 'Daftar Potensi Wilayah',
       type: 'array',
@@ -41,24 +43,24 @@ export default {
           type: 'object',
           title: 'Potensi',
           fields: [
-            {
+            defineField({
               name: 'judulPotensi',
               title: 'Judul Potensi',
               type: 'string',
               description: 'Contoh: Pariwisata Terintegrasi, Ekonomi Kreatif & UMKM.',
-              validation: (Rule: any) => Rule.required(),
-            },
-            {
+              validation: (Rule) => Rule.required(),
+            }),
+            defineField({
               name: 'deskripsiPotensi',
               title: 'Deskripsi Potensi',
               type: 'text',
               rows: 4,
               description: 'Penjelasan singkat potensi ini (2–4 kalimat).',
-              validation: (Rule: any) => Rule.required(),
-            },
+              validation: (Rule) => Rule.required(),
+            }),
           ],
         },
       ],
-    },
+    }),
   ],
-}
+})

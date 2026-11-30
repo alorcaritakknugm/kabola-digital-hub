@@ -4,7 +4,7 @@ import { SlideUp } from "@/components/ui/animations/SlideUp";
 import { ShoppingBag, ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { client } from "@/sanity/lib/client";
-import { umkmLokalQuery } from "@/sanity/lib/queries";
+import { umkmLokalQuery, type Umkm } from "@/sanity/lib/queries";
 import type { Metadata } from "next";
 import UmkmGrid from "@/components/pages/UmkmGrid";
 
@@ -27,9 +27,9 @@ export const metadata: Metadata = {
 };
 
 export default async function UmkmPage() {
-  let umkmList: any[] = [];
+  let umkmList: Umkm[] = [];
   try {
-    const res = await client.fetch(umkmLokalQuery);
+    const res = await client.fetch<Umkm[]>(umkmLokalQuery);
     if (Array.isArray(res)) {
       umkmList = res;
     }

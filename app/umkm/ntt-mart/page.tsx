@@ -4,7 +4,7 @@ import { SlideUp } from "@/components/ui/animations/SlideUp";
 import { Store, ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { client } from "@/sanity/lib/client";
-import { nttMartQuery } from "@/sanity/lib/queries";
+import { nttMartQuery, type Umkm } from "@/sanity/lib/queries";
 import type { Metadata } from "next";
 import UmkmGrid from "@/components/pages/UmkmGrid";
 
@@ -27,9 +27,9 @@ export const metadata: Metadata = {
 };
 
 export default async function NttMartPage() {
-  let umkmList: any[] = [];
+  let umkmList: Umkm[] = [];
   try {
-    const res = await client.fetch(nttMartQuery);
+    const res = await client.fetch<Umkm[]>(nttMartQuery);
     if (Array.isArray(res)) {
       umkmList = res;
     }

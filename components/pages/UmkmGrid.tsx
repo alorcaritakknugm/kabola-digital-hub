@@ -1,10 +1,9 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
-import { SlideUp } from "@/components/ui/animations/SlideUp";
-import { Tag, ArrowRight, Search, ShieldCheck, CheckCircle2, Award, ChevronLeft, ChevronRight, ChevronDown, Filter, ArrowUpDown, X } from "lucide-react";
+import { Tag, ArrowRight, Search, ShieldCheck, CheckCircle2, Award, ChevronLeft, ChevronRight, ChevronDown, Filter, ArrowUpDown, X, type LucideIcon } from "lucide-react";
 import Link from "next/link";
-import Image from "next/image";
+import type { Umkm } from "@/sanity/lib/queries";
 import ImageWithSkeleton from "../ui/ImageWithSkeleton";
 import { AnimatePresence, motion } from "framer-motion";
 
@@ -27,7 +26,7 @@ function CustomDropdown({
   className = ""
 }: {
   label: string;
-  icon: any;
+  icon: LucideIcon;
   options: { label: string; value: string }[];
   value: string;
   onChange: (val: string) => void;
@@ -100,7 +99,7 @@ export default function UmkmGrid({
   umkmList = [], 
   isNttMart = false 
 }: { 
-  umkmList: any[], 
+  umkmList: Umkm[], 
   isNttMart?: boolean 
 }) {
   const [searchQuery, setSearchQuery] = useState("");
@@ -109,7 +108,7 @@ export default function UmkmGrid({
   const [ikmFilter, setIkmFilter] = useState("all");
   const gridRef = useRef<HTMLDivElement>(null);
 
-  const isCertified = (val?: string) => {
+  const isCertified = (val?: string): val is string => {
     if (!val) return false;
     const v = val.trim().toLowerCase();
     return v !== "" && v !== "tidak" && v !== "tidak ada" && v !== "belum" && v !== "false" && v !== "no" && v !== "-";
@@ -123,10 +122,10 @@ export default function UmkmGrid({
   };
 
   const uniqueIkms = Array.from(
-    new Set(umkmList.filter((item: any) => item.namaIkm).map((item: any) => item.namaIkm))
+    new Set(umkmList.flatMap((item) => (item.namaIkm ? [item.namaIkm] : [])))
   ).sort();
 
-  let filteredList = umkmList.filter((item: any) => {
+  const filteredList = umkmList.filter((item) => {
     // 1. Search Query Filter
     if (searchQuery) {
       const q = searchQuery.toLowerCase();
@@ -179,7 +178,7 @@ export default function UmkmGrid({
     }
   };
 
-  const getUmkmFallback = (slug: string, kategori: string) => {
+  const getUmkmFallback = (slug: string, kategori?: string) => {
     if (slug === 'tenun-ikat-alor-bunda') return '/images/culture-2.jpg';
     if (slug === 'kerajinan-anyaman-lontar') return '/images/culture-3.jpg';
     if (slug === 'kopi-alor-kalabahi') return '/images/culture-1.jpg';
@@ -240,7 +239,7 @@ export default function UmkmGrid({
               }}
               options={[
                 { label: "Semua IKM", value: "all" },
-                ...uniqueIkms.map((ikm: any) => ({ label: ikm, value: ikm }))
+                ...uniqueIkms.map((ikm) => ({ label: ikm, value: ikm }))
               ]}
               className="w-full md:w-[200px]"
             />
@@ -277,8 +276,8 @@ export default function UmkmGrid({
               transition={{ duration: 0.3 }}
               className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12"
             >
-              {paginatedList.map((umkm: any) => {
-                const slug = umkm.slug?.current || umkm.slug || umkm._id;
+              {paginatedList.map((umkm) => {
+                const slug = umkm.slug;
                 const hasNib = isCertified(umkm.nib);
                 const hasPirt = isCertified(umkm.pirt);
                 const hasHalal = isCertified(umkm.halal);

@@ -63,16 +63,19 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  useEffect(() => {
+  // Close menus on route change (adjust state during render, not in an effect).
+  const [prevPathname, setPrevPathname] = useState(pathname);
+  if (pathname !== prevPathname) {
+    setPrevPathname(pathname);
     setMobileOpen(false);
     setOpenDropdown(null);
     setMobileSection(null);
-  }, [pathname]);
+  }
 
   const handleHashClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     if (!href.includes("#")) return;
     e.preventDefault();
-    if (pathname !== "/") { window.location.href = href; return; }
+    if (pathname !== "/") { window.location.assign(href); return; }
     const id = href.split("#")[1];
     const el = document.getElementById(id);
     if (el) {
@@ -169,7 +172,7 @@ export default function Navbar() {
                           href={child.href}
                           className="block px-5 py-2.5 text-[13.5px] font-medium text-slate-600 hover:text-kabola-teal hover:bg-kabola-teal/5 transition-colors whitespace-nowrap"
                           onClick={(e) => {
-                            handleHashClick(e as any, child.href);
+                            handleHashClick(e, child.href);
                             setOpenDropdown(null);
                           }}
                         >
@@ -265,7 +268,7 @@ export default function Navbar() {
                                 useLight ? "text-slate-600 hover:text-kabola-teal hover:bg-kabola-teal/5" : "text-white/65 hover:text-white hover:bg-white/5"
                               }`}
                               onClick={(e) => {
-                                handleHashClick(e as any, child.href);
+                                handleHashClick(e, child.href);
                                 setMobileOpen(false);
                               }}
                             >

@@ -242,11 +242,6 @@ export default function GisMap() {
   const containerRef = useRef<HTMLDivElement>(null);
   const galleryRef = useRef<HTMLDivElement>(null);
 
-  // Reset page when filter/search changes
-  useEffect(() => {
-    setCurrentPage(1);
-  }, [activeCategory, searchQuery]);
-
   // Lock body scroll when fullscreen modal is active
   useEffect(() => {
     if (isFullscreenViewer) {
@@ -259,11 +254,24 @@ export default function GisMap() {
     };
   }, [isFullscreenViewer]);
 
-  // Reset zoom & pan when map selection changes
-  useEffect(() => {
-    setZoomLevel(1);
-    setPanPosition({ x: 0, y: 0 });
-  }, [selectedMap.id]);
+  // Selecting a different map resets zoom & pan
+  const selectMap = (item: MapItem) => {
+    if (item.id !== selectedMap.id) {
+      setZoomLevel(1);
+      setPanPosition({ x: 0, y: 0 });
+    }
+    setSelectedMap(item);
+  };
+
+  // Changing filter/search resets pagination
+  const changeCategory = (cat: typeof activeCategory) => {
+    setActiveCategory(cat);
+    setCurrentPage(1);
+  };
+  const changeSearch = (q: string) => {
+    setSearchQuery(q);
+    setCurrentPage(1);
+  };
 
   // Smooth & gentle zoom step
   const handleZoomIn = () => {
@@ -339,7 +347,7 @@ export default function GisMap() {
     { id: "all", label: `Semua Peta (${MAP_ITEMS.length})` },
     { id: "administrasi", label: `Administrasi (${MAP_ITEMS.filter((m) => m.category === "administrasi").length})` },
     { id: "mitigasi", label: `Mitigasi Bencana (${MAP_ITEMS.filter((m) => m.category === "mitigasi").length})` },
-  ];
+  ] as const;
 
   return (
     <>
@@ -428,7 +436,7 @@ export default function GisMap() {
                   return (
                     <button
                       key={item.id}
-                      onClick={() => setSelectedMap(item)}
+                      onClick={() => selectMap(item)}
                       className={`px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap shrink-0 transition-all border ${isSelected
                           ? "bg-kabola-teal text-white border-kabola-teal shadow-sm"
                           : "bg-white text-earth/70 border-earth/15 hover:border-kabola-teal/30"
@@ -458,7 +466,7 @@ export default function GisMap() {
                         return (
                           <button
                             key={item.id}
-                            onClick={() => setSelectedMap(item)}
+                            onClick={() => selectMap(item)}
                             className={`w-full text-left p-2.5 rounded-xl transition-all flex items-start justify-between gap-2 border ${isSelected
                                 ? "bg-kabola-teal text-white border-kabola-teal shadow-md"
                                 : "bg-white/60 hover:bg-white text-earth/80 border-earth/10 hover:border-kabola-teal/30"
@@ -532,7 +540,7 @@ export default function GisMap() {
                     {/* Top Left Floating Compass & Coordinates */}
                     <div className="absolute top-3 left-3 sm:top-4 sm:left-4 bg-forest/90 backdrop-blur-md text-white text-[10px] sm:text-[11px] px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full border border-white/15 flex items-center gap-1.5 sm:gap-2 pointer-events-none shadow-md z-20 max-w-[170px] sm:max-w-none truncate">
                       <Compass className="w-3.5 h-3.5 text-sunburst shrink-0" />
-                      <span className="truncate">8°11'S, 124°31'E · {selectedMap.village}</span>
+                      <span className="truncate">8°11&apos;S, 124°31&apos;E · {selectedMap.village}</span>
                     </div>
 
                     {/* Top Right Zoom Controls & Reset Button */}
@@ -603,7 +611,7 @@ export default function GisMap() {
               return (
                 <button
                   key={cat.id}
-                  onClick={() => setActiveCategory(cat.id as any)}
+                  onClick={() => changeCategory(cat.id)}
                   className={`relative flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-medium transition-colors duration-300 ${
                     isActive
                       ? "text-white"
@@ -632,13 +640,13 @@ export default function GisMap() {
             <input
               type="text"
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              onChange={(e) => changeSearch(e.target.value)}
               className="block w-full pl-12 pr-10 py-3.5 bg-white border border-kabola-teal/15 rounded-full text-earth focus:ring-2 focus:ring-kabola-teal focus:border-kabola-teal transition-all shadow-[0_4px_20px_rgba(0,0,0,0.03)] focus:shadow-[0_4px_24px_rgba(25,141,141,0.08)] outline-none"
               placeholder="Cari peta administrasi, kontur, jenis tanah, atau bencana..."
             />
             {searchQuery && (
               <button
-                onClick={() => setSearchQuery("")}
+                onClick={() => changeSearch("")}
                 className="absolute inset-y-0 right-0 pr-3.5 sm:pr-4 flex items-center text-earth/40 hover:text-earth"
               >
                 <X className="h-4 w-4" />
@@ -664,7 +672,7 @@ export default function GisMap() {
                       <div
                         key={mapItem.id}
                         onClick={() => {
-                          setSelectedMap(mapItem);
+                          selectMap(mapItem);
                           setIsFullscreenViewer(true);
                         }}
                         className={`group relative rounded-2xl sm:rounded-3xl overflow-hidden bg-white border shadow-[0_4px_24px_rgba(0,0,0,0.04)] hover:shadow-xl transition-all duration-500 flex flex-col justify-between cursor-pointer ${isSelected ? "border-kabola-teal ring-2 ring-kabola-teal/20" : "border-kabola-teal/10"
@@ -764,12 +772,12 @@ export default function GisMap() {
                 <Map className="w-10 h-10 sm:w-12 sm:h-12 text-earth/30 mx-auto mb-3" />
                 <h4 className="font-title text-lg sm:text-xl text-forest mb-1">Peta tidak ditemukan</h4>
                 <p className="text-earth/60 text-xs sm:text-sm max-w-md mx-auto mb-4">
-                  Tidak ada peta yang cocok dengan pencarian kata kunci "{searchQuery}".
+                  Tidak ada peta yang cocok dengan pencarian kata kunci &quot;{searchQuery}&quot;.
                 </p>
                 <button
                   onClick={() => {
-                    setSearchQuery("");
-                    setActiveCategory("all");
+                    changeSearch("");
+                    changeCategory("all");
                   }}
                   className="text-xs font-semibold text-kabola-teal underline"
                 >
@@ -834,7 +842,7 @@ export default function GisMap() {
                     return (
                       <button
                         key={item.id}
-                        onClick={() => setSelectedMap(item)}
+                        onClick={() => selectMap(item)}
                         className={`px-2.5 py-1 rounded-full text-[11px] font-semibold whitespace-nowrap shrink-0 transition-all border ${isSelected
                             ? "bg-kabola-teal text-white border-kabola-teal shadow-sm"
                             : "bg-white text-earth/70 border-earth/15 hover:border-kabola-teal/30"
@@ -862,7 +870,7 @@ export default function GisMap() {
                           return (
                             <button
                               key={item.id}
-                              onClick={() => setSelectedMap(item)}
+                              onClick={() => selectMap(item)}
                               className={`w-full text-left p-3 rounded-xl transition-all flex items-start justify-between gap-2 border ${isSelected
                                   ? "bg-kabola-teal text-white border-kabola-teal shadow-md font-semibold"
                                   : "bg-white/70 hover:bg-white text-earth/80 border-earth/10 hover:border-kabola-teal/30"
@@ -917,7 +925,7 @@ export default function GisMap() {
                       {/* Compass & Coordinates in Fullscreen */}
                       <div className="absolute top-3 left-3 sm:top-4 sm:left-4 bg-forest/90 backdrop-blur-md text-white text-[10px] sm:text-[11px] px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full border border-white/15 flex items-center gap-1.5 sm:gap-2 pointer-events-none shadow-md max-w-[160px] sm:max-w-none truncate">
                         <Compass className="w-3.5 h-3.5 text-sunburst shrink-0" />
-                        <span className="truncate">8°11'S, 124°31'E · {selectedMap.village}</span>
+                        <span className="truncate">8°11&apos;S, 124°31&apos;E · {selectedMap.village}</span>
                       </div>
 
                       {/* Gentle Zoom Controls in Fullscreen */}

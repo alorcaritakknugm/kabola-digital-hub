@@ -3,7 +3,7 @@ import Tourism from "@/components/pages/Tourism";
 import Footer from "@/components/layout/Footer";
 import type { Metadata } from "next";
 import { client } from "@/sanity/lib/client";
-import { wisataQuery } from "@/sanity/lib/queries";
+import { wisataQuery, type Wisata } from "@/sanity/lib/queries";
 
 export const metadata: Metadata = {
   title: "Kegiatan Wisata Kabola | Ekowisata & Budaya Alor NTT · KKN-PPM UGM 2026",
@@ -26,9 +26,9 @@ export const metadata: Metadata = {
 export const revalidate = 0;
 
 export default async function WisataPage() {
-  let wisataList: any[] = [];
+  let wisataList: Wisata[] = [];
   try {
-    const res = await client.fetch(wisataQuery);
+    const res = await client.fetch<Wisata[]>(wisataQuery);
     if (Array.isArray(res)) {
       wisataList = res;
     }

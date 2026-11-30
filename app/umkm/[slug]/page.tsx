@@ -1,18 +1,18 @@
 import { notFound } from "next/navigation";
 import Image from "next/image";
-import { ArrowLeft, PhoneCall, Tag, User, MapPin, ShieldCheck, CheckCircle2, Award, Building2 } from "lucide-react";
+import { ArrowLeft, PhoneCall, Tag, User, ShieldCheck, CheckCircle2, Award, Building2 } from "lucide-react";
 import Link from "next/link";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { client } from "@/sanity/lib/client";
-import { umkmBySlugQuery } from "@/sanity/lib/queries";
+import { umkmBySlugQuery, type Umkm } from "@/sanity/lib/queries";
 import type { Metadata } from "next";
 
 export const revalidate = 0;
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const umkm = await client.fetch(umkmBySlugQuery, { slug });
+  const umkm = await client.fetch<Umkm | null>(umkmBySlugQuery, { slug });
   if (!umkm) return { title: "UMKM | Kabola Digital Hub" };
   const isNttMart = umkm.jenis === "nttMart";
   const sectionLabel = isNttMart ? "NTT Mart by Dekranasda Alor" : "UMKM Lokal";
@@ -34,9 +34,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function UmkmDetail({ params }: { params: Promise<{ slug: string }> }) {
   const resolvedParams = await params;
-  let umkm: any = null;
+  let umkm: Umkm | null = null;
   try {
-    umkm = await client.fetch(umkmBySlugQuery, { slug: resolvedParams.slug });
+    umkm = await client.fetch<Umkm | null>(umkmBySlugQuery, { slug: resolvedParams.slug });
   } catch (e) {
     console.error("Sanity fetch error umkmBySlug:", e);
   }
@@ -45,7 +45,7 @@ export default async function UmkmDetail({ params }: { params: Promise<{ slug: s
     notFound();
   }
 
-  const getUmkmFallback = (slug: string, kategori: string) => {
+  const getUmkmFallback = (slug: string, kategori?: string) => {
     if (slug === 'tenun-ikat-alor-bunda') return '/images/culture-2.jpg';
     if (slug === 'kerajinan-anyaman-lontar') return '/images/culture-3.jpg';
     if (slug === 'kopi-alor-kalabahi') return '/images/culture-1.jpg';
@@ -56,7 +56,7 @@ export default async function UmkmDetail({ params }: { params: Promise<{ slug: s
     return '/images/culture-1.jpg';
   };
 
-  const formatKategoriLabel = (kat: string) => {
+  const formatKategoriLabel = (kat?: string) => {
     if (!kat) return "";
     if (kat.toLowerCase() === "pangan") return "Pangan";
     if (kat.toLowerCase() === "kriya") return "Kriya";

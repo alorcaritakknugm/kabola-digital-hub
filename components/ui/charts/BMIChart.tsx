@@ -7,6 +7,8 @@ import {
   Cell,
   Tooltip,
   ResponsiveContainer,
+  type PieLabelRenderProps,
+  type TooltipContentProps,
 } from "recharts";
 import { motion } from "framer-motion";
 import { Percent, Hash } from "lucide-react";
@@ -25,13 +27,12 @@ const bmiData: BMIData[] = [
   { name: "Underweight", value: 5,  percentage: 7.4,  color: "#2BC0A8" },
 ];
 
-const total = bmiData.reduce((s, d) => s + d.value, 0);
 
 export default function BMIChart() {
   const [activeSegment, setActiveSegment] = useState<BMIData | null>(null);
   const [viewMode, setViewMode] = useState<"percent" | "count">("percent");
 
-  const CustomTooltip = ({ active, payload }: any) => {
+  const CustomTooltip = ({ active, payload }: TooltipContentProps) => {
     if (active && payload && payload.length) {
       const data: BMIData = payload[0].payload;
       return (
@@ -50,8 +51,8 @@ export default function BMIChart() {
   };
 
   const renderCustomLabel = ({
-    cx, cy, midAngle, innerRadius, outerRadius, index,
-  }: any) => {
+    cx, cy, midAngle = 0, innerRadius, outerRadius, index,
+  }: PieLabelRenderProps) => {
     const RADIAN = Math.PI / 180;
     const radius = innerRadius + (outerRadius - innerRadius) * 0.55;
     const x = cx + radius * Math.cos(-midAngle * RADIAN);
@@ -137,7 +138,7 @@ export default function BMIChart() {
                   />
                 ))}
               </Pie>
-              <Tooltip content={<CustomTooltip />} />
+              <Tooltip content={CustomTooltip} />
             </PieChart>
           </ResponsiveContainer>
         </div>
@@ -145,7 +146,6 @@ export default function BMIChart() {
         {/* Legend Cards */}
         <div className="space-y-3 font-body flex flex-col justify-center">
           {bmiData.map((item) => {
-            const pct = ((item.value / total) * 100).toFixed(1);
             return (
               <motion.div
                 key={item.name}

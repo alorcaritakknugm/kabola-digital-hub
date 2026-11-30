@@ -2,11 +2,11 @@
 
 import { motion, AnimatePresence } from "framer-motion";
 import { useInView } from "framer-motion";
-import { useRef, useState, useEffect } from "react";
-import Image from "next/image";
+import { useRef, useState } from "react";
 import ImageWithSkeleton from "../ui/ImageWithSkeleton";
 import { Utensils, TreePine, Theater, Camera, ArrowRight, Search, BookOpen, ChevronLeft, ChevronRight, X } from "lucide-react";
 import Link from "next/link";
+import type { Cerita } from "@/sanity/lib/queries";
 
 const ITEMS_PER_PAGE = 6;
 
@@ -28,25 +28,22 @@ const tabs = [
 
 
 /* ─── Component ─────────────────────────────────────────────── */
-export default function CeritaKabola({ ceritaKabolaList = [] }: { ceritaKabolaList?: any[] }) {
+export default function CeritaKabola({
+  ceritaKabolaList = [],
+  initialTab,
+}: {
+  ceritaKabolaList?: Cerita[];
+  initialTab?: string;
+}) {
   const ref = useRef(null);
   const ceritaRef = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-80px" });
-  const [activeTab, setActiveTab] = useState("gastronomi");
+  const [activeTab, setActiveTab] = useState(
+    initialTab && tabs.some((t) => t.id === initialTab) ? initialTab : "gastronomi"
+  );
   const [hoveredCard, setHoveredCard] = useState<number | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
-
-  useEffect(() => {
-    if (typeof window !== 'undefined') {
-      const params = new URLSearchParams(window.location.search);
-      const tab = params.get('tab');
-      if (tab && tabs.some(t => t.id === tab)) {
-        setActiveTab(tab);
-        setCurrentPage(1);
-      }
-    }
-  }, []);
 
   const getFallbackImage = (slug: string, kategori: string) => {
     if (slug === 'jagung-bose') return '/images/culture-1.jpg';
@@ -75,14 +72,14 @@ export default function CeritaKabola({ ceritaKabolaList = [] }: { ceritaKabolaLi
     .map((item) => ({
       _id: item._id,
       title: item.judul,
-      slug: item.slug?.current || item.slug,
+      slug: item.slug,
       subtitle: item.subtitle,
       desc: item.deskripsi,
-      image: item.imageUrl || getFallbackImage(item.slug?.current || item.slug, item.kategori),
+      image: item.imageUrl || getFallbackImage(item.slug, item.kategori),
       tag: item.tag || activeTab_.label,
     }));
 
-  const activeStories = cmsItems.filter((item: any) => {
+  const activeStories = cmsItems.filter((item) => {
     if (!searchQuery) return true;
     const q = searchQuery.toLowerCase();
     return (
@@ -342,7 +339,7 @@ export default function CeritaKabola({ ceritaKabolaList = [] }: { ceritaKabolaLi
                       Pencarian Tidak Ditemukan
                     </span>
                     <p className="text-earth/60 text-sm leading-relaxed max-w-sm mx-auto">
-                      Maaf, tidak ada cerita atau artikel yang sesuai dengan kata kunci "{searchQuery}" pada kategori ini.
+                      Maaf, tidak ada cerita atau artikel yang sesuai dengan kata kunci &quot;{searchQuery}&quot; pada kategori ini.
                     </p>
                   </>
                 ) : (

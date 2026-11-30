@@ -4,7 +4,7 @@ import { SlideUp } from "@/components/ui/animations/SlideUp";
 import { MapPin, Users, Sun, ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { client } from "@/sanity/lib/client";
-import { profilDesaQuery } from "@/sanity/lib/queries";
+import { profilDesaQuery, type ProfilDesa } from "@/sanity/lib/queries";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -45,10 +45,12 @@ const FALLBACK_POTENSI = [
 
 export default async function PanteDeere() {
   // Fetch dari Sanity; jika gagal/kosong, gunakan fallback
-  let data: any = null;
+  let data: ProfilDesa | null = null;
   try {
-    data = await client.fetch(profilDesaQuery, { tipe: "pantedeere" });
-  } catch (_) {}
+    data = await client.fetch<ProfilDesa | null>(profilDesaQuery, { tipe: "pantedeere" });
+  } catch (e) {
+    console.error("Sanity fetch error profilDesa:", e);
+  }
 
   const judul = data?.judul || FALLBACK_JUDUL;
   const konten = data?.konten || FALLBACK_KONTEN;
@@ -139,7 +141,7 @@ export default async function PanteDeere() {
               inView={true}
               className="grid grid-cols-1 md:grid-cols-2 gap-6"
             >
-              {potensiList.map((potensi: any, idx: number) => (
+              {potensiList.map((potensi, idx) => (
                 <div
                   key={idx}
                   className="bg-white rounded-3xl p-8 border border-kabola-teal/10 shadow-[0_4px_24px_rgba(0,0,0,0.04)]"

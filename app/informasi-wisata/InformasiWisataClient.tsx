@@ -1,9 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
-import Image from "next/image";
 import Link from "next/link";
-import { INFORMASI_WISATA_LIST } from "@/data/informasiWisataData";
 import { SlideUp } from "@/components/ui/animations/SlideUp";
 import ImageWithSkeleton from "@/components/ui/ImageWithSkeleton";
 import {
@@ -20,8 +18,10 @@ import {
   ChevronLeft,
   ChevronRight,
   QrCode,
+  type LucideIcon,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import type { InformasiWisata } from "@/sanity/lib/queries";
 
 const ITEMS_PER_PAGE = 6;
 
@@ -41,7 +41,7 @@ function CustomDropdown({
   className = "",
 }: {
   label: string;
-  icon: any;
+  icon: LucideIcon;
   options: { label: string; value: string }[];
   value: string;
   onChange: (val: string) => void;
@@ -117,7 +117,7 @@ function CustomDropdown({
 export default function InformasiWisataClient({
   sanityArticles = [],
 }: {
-  sanityArticles?: any[];
+  sanityArticles?: InformasiWisata[];
 }) {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("Semua");
@@ -155,7 +155,7 @@ export default function InformasiWisataClient({
       item.ringkasan?.toLowerCase().includes(q) ||
       (item.konten &&
         item.konten.some(
-          (c: any) =>
+          (c) =>
             (c.judulSection && c.judulSection.toLowerCase().includes(q)) ||
             (c.isiSection && c.isiSection.toLowerCase().includes(q))
         ));
@@ -294,7 +294,7 @@ export default function InformasiWisataClient({
                   icon={ArrowUpDown}
                   value={sortBy}
                   onChange={(val) => {
-                    setSortBy(val as any);
+                    setSortBy(val as typeof sortBy);
                     setCurrentPage(1);
                   }}
                   options={[
@@ -433,7 +433,7 @@ export default function InformasiWisataClient({
                   <>
                     <h3 className="font-title text-xl text-forest mb-2">Artikel Tidak Ditemukan</h3>
                     <p className="text-earth/60 text-sm leading-relaxed">
-                      Tidak ada informasi wisata yang cocok dengan pencarian "{searchQuery}". Silakan coba kata kunci lain.
+                      Tidak ada informasi wisata yang cocok dengan pencarian &quot;{searchQuery}&quot;. Silakan coba kata kunci lain.
                     </p>
                   </>
                 ) : (

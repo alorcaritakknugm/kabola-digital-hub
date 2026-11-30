@@ -1,8 +1,9 @@
+import type { SanityDocumentStub } from 'next-sanity';
 import { getCliClient } from 'sanity/cli';
 
 const client = getCliClient();
 
-const umkmData: any[] = [
+const umkmData: SanityDocumentStub[] = [
   {
     _type: 'umkm',
     nama: 'Tenun Ikat Alor "Bunda"',
@@ -69,7 +70,7 @@ const umkmData: any[] = [
   }
 ];
 
-const wisataData = [
+const wisataData: SanityDocumentStub[] = [
   {
     _type: 'wisata',
     nama: 'Konservasi Dugong Pantai Mali',

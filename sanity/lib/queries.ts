@@ -197,3 +197,86 @@ export const informasiWisataBySlugQuery = groq`*[_type == "informasiWisata" && s
     keteranganFotoSection
   }
 }`;
+
+// Result shapes of the projections above (image fields are projected to URLs).
+export interface Umkm {
+  _id: string;
+  nama: string;
+  namaIkm?: string;
+  slug: string;
+  pemilik?: string;
+  deskripsi?: string;
+  harga?: string;
+  imageUrl?: string;
+  kontakWa?: string;
+  kategori?: string;
+  jenis?: string;
+  nib?: string;
+  pirt?: string;
+  halal?: string;
+}
+
+export interface Wisata {
+  _id?: string;
+  nama: string;
+  slug: string;
+  kategori?: string;
+  deskripsi?: string;
+  overview?: string;
+  highlights?: string[];
+  namaPengelola?: string;
+  imageUrl?: string;
+  galleryUrls?: string[];
+  lokasiMaps?: string;
+  fasilitas?: string[];
+  hargaTiket?: string;
+  durasiWisata?: string;
+  kontakWa?: string;
+}
+
+export interface Potensi {
+  judulPotensi: string;
+  deskripsiPotensi: string;
+}
+
+export interface ProfilDesa {
+  _id: string;
+  judul?: string;
+  konten?: string;
+  tipe: string;
+  potensi?: Potensi[];
+}
+
+export interface KontenSection {
+  judulSection?: string | null;
+  isiSection: string;
+  fotoSection?: string | null;
+  keteranganFotoSection?: string | null;
+}
+
+export interface Cerita {
+  _id: string;
+  judul: string;
+  slug: string;
+  subtitle?: string;
+  kategori: string;
+  deskripsi: string;
+  imageUrl?: string;
+  keteranganGambar?: string;
+  tag?: string;
+  konten?: KontenSection[];
+}
+
+export interface InformasiWisata {
+  _id: string;
+  judul: string;
+  subjudul?: string;
+  slug: string;
+  kategori?: string;
+  ringkasan?: string;
+  fotoUtama?: string;
+  keteranganFotoUtama?: string;
+  tanggalDiperbarui?: string;
+  tags?: string[];
+  konten?: KontenSection[];
+}

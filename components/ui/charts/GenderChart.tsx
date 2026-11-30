@@ -7,6 +7,8 @@ import {
   Cell,
   Tooltip,
   ResponsiveContainer,
+  type PieLabelRenderProps,
+  type TooltipContentProps,
 } from "recharts";
 import { motion } from "framer-motion";
 import { Percent, Hash } from "lucide-react";
@@ -27,7 +29,7 @@ export default function GenderChart() {
   const [activeSegment, setActiveSegment] = useState<GenderData | null>(null);
   const [viewMode, setViewMode] = useState<"percent" | "count">("percent");
 
-  const CustomTooltip = ({ active, payload }: any) => {
+  const CustomTooltip = ({ active, payload }: TooltipContentProps) => {
     if (active && payload && payload.length) {
       const data: GenderData = payload[0].payload;
       return (
@@ -45,7 +47,7 @@ export default function GenderChart() {
     return null;
   };
 
-  const renderCustomLabel = ({ cx, cy, midAngle, innerRadius, outerRadius, percent, index }: any) => {
+  const renderCustomLabel = ({ cx, cy, midAngle = 0, innerRadius, outerRadius, index }: PieLabelRenderProps) => {
     const RADIAN = Math.PI / 180;
     const radius = innerRadius + (outerRadius - innerRadius) * 0.5;
     const x = cx + radius * Math.cos(-midAngle * RADIAN);
@@ -127,7 +129,7 @@ export default function GenderChart() {
                   />
                 ))}
               </Pie>
-              <Tooltip content={<CustomTooltip />} />
+              <Tooltip content={CustomTooltip} />
             </PieChart>
           </ResponsiveContainer>
         </div>
