@@ -32,7 +32,7 @@ const satoshi = localFont({
   display: "swap",
 });
 
-const SITE_URL = "https://kaboladigitalhub.alorcarita.com";
+import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -142,7 +142,7 @@ export default function RootLayout({
                   addressRegionCode: "NTT",
                 },
               },
-              sameAs: ["https://alorcarita.vercel.app"],
+              sameAs: ["https://alorcarita.com"],
             }),
           }}
         />

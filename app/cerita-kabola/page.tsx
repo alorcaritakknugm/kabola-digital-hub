@@ -15,12 +15,12 @@ export const metadata: Metadata = {
     "gastronomi NTT", "kearifan lokal Alor",
     "KKN UGM budaya Alor", "Alor Carita budaya",
   ],
-  alternates: { canonical: "https://kaboladigitalhub.alorcarita.com/cerita-kabola" },
+  alternates: { canonical: "/cerita-kabola" },
   openGraph: {
     title: "Cerita Kabola | Budaya & Kearifan Lokal Alor NTT",
     description:
       "Jelajahi kekayaan budaya, gastronomi, dan tradisi lisan Kabola, Alor NTT dalam program KKN-PPM UGM 2026.",
-    url: "https://kaboladigitalhub.alorcarita.com/cerita-kabola",
+    url: "/cerita-kabola",
   },
 };
 

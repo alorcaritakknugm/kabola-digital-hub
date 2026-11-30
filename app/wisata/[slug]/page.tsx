@@ -36,11 +36,11 @@ export async function generateMetadata({
       ? `${wisata.deskripsi.slice(0, 155)}...`
       : `Temukan kegiatan wisata ${wisata.nama} di Kecamatan Kabola, Alor NTT. Program KKN-PPM UGM 2026.`,
     keywords: [wisata.nama, "wisata Alor", "destinasi Kabola", "KKN UGM Alor", "Alor NTT"],
-    alternates: { canonical: `https://kaboladigitalhub.alorcarita.com/wisata/${slug}` },
+    alternates: { canonical: `/wisata/${slug}` },
     openGraph: {
       title: `${wisata.nama} | Kegiatan Wisata Alor NTT`,
       description: wisata.deskripsi ? wisata.deskripsi.slice(0, 155) : `Kegiatan wisata ${wisata.nama}, Kabola Alor NTT.`,
-      url: `https://kaboladigitalhub.alorcarita.com/wisata/${slug}`,
+      url: `/wisata/${slug}`,
       images: wisata.imageUrl ? [{ url: wisata.imageUrl, alt: wisata.nama }] : [],
     },
   };

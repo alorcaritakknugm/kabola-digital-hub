@@ -14,12 +14,12 @@ export const metadata: Metadata = {
     "konservasi dugong Alor", "wisata budaya Monbang", "Pokdarwis Alor",
     "KKN UGM wisata Alor", "wisata alam Kabola",
   ],
-  alternates: { canonical: "https://kaboladigitalhub.alorcarita.com/wisata" },
+  alternates: { canonical: "/wisata" },
   openGraph: {
     title: "Kegiatan Wisata Kabola | Ekowisata & Budaya Alor NTT",
     description:
       "Jelajahi kegiatan wisata pilihan Kecamatan Kabola seperti Jejak Laut Kabola & Jejak Warisan Kabola Alor NTT.",
-    url: "https://kaboladigitalhub.alorcarita.com/wisata",
+    url: "/wisata",
   },
 };
 

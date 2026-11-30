@@ -195,7 +195,7 @@ export default function Navbar() {
 
           {/* Alor Carita button */}
           <a
-            href="https://alorcarita.vercel.app"
+            href="https://alorcarita.com"
             target="_blank"
             rel="noopener noreferrer"
             className={`flex items-center gap-1.5 px-4 lg:px-5 py-2 lg:py-2.5 rounded-full text-xs lg:text-sm font-semibold border transition-all duration-300 hover:-translate-y-0.5 flex-shrink-0 whitespace-nowrap ${
@@ -293,7 +293,7 @@ export default function Navbar() {
               )}
               <div className="pt-2 border-t border-slate-100/50">
                 <a
-                  href="https://alorcarita.vercel.app"
+                  href="https://alorcarita.com"
                   target="_blank"
                   rel="noopener noreferrer"
                   className={`flex items-center justify-center gap-2 px-4 py-3 rounded-2xl text-sm font-semibold border transition-colors ${

@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     "statistik hewan ternak", "peternakan alor", "populasi ternak kabola",
     "clustering peternakan", "KKN UGM peternakan"
   ],
-  alternates: { canonical: "https://kaboladigitalhub.alorcarita.com/statistik/peternakan" },
+  alternates: { canonical: "/statistik/peternakan" },
 };
 
 export default function StatistikPeternakanPage() {

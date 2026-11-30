@@ -18,11 +18,11 @@ export const metadata: Metadata = {
     "NTT Mart", "NTT Mart by Dekranasda Alor", "NTT Mart Alor", "produk NTT", "belanja NTT",
     "toko lokal Alor", "oleh-oleh Alor", "KKN UGM NTT Mart",
   ],
-  alternates: { canonical: "https://kaboladigitalhub.alorcarita.com/umkm/ntt-mart" },
+  alternates: { canonical: "/umkm/ntt-mart" },
   openGraph: {
     title: "NTT Mart by Dekranasda Alor | Produk Pilihan NTT",
     description: "Produk pilihan khas NTT tersedia di NTT Mart by Dekranasda Alor, Kabupaten Alor.",
-    url: "https://kaboladigitalhub.alorcarita.com/umkm/ntt-mart",
+    url: "/umkm/ntt-mart",
   },
 };
 

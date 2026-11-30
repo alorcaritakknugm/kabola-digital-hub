@@ -18,11 +18,11 @@ export const metadata: Metadata = {
     "UMKM Alor", "produk lokal Alor", "kerajinan NTT", "kuliner Alor",
     "UMKM Kabola", "KKN UGM UMKM", "beli produk Alor",
   ],
-  alternates: { canonical: "https://kaboladigitalhub.alorcarita.com/umkm" },
+  alternates: { canonical: "/umkm" },
   openGraph: {
     title: "Katalog UMKM Lokal Kabola, Alor | Kabola Digital Hub",
     description: "Produk kerajinan, kuliner, dan karya warga asli Kabola, Alor NTT.",
-    url: "https://kaboladigitalhub.alorcarita.com/umkm",
+    url: "/umkm",
   },
 };
 

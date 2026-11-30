@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { client } from "@/sanity/lib/client";
 import { groq } from "next-sanity";
 
-const BASE_URL = "https://kaboladigitalhub.alorcarita.com";
+import { SITE_URL as BASE_URL } from "@/lib/site";
 
 // Sitemap di-regenerate otomatis setiap 1 jam (3600 detik)
 // Setiap kali ada konten baru di Sanity, sitemap akan terupdate dalam max 1 jam
