@@ -22,11 +22,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       ? `${umkm.deskripsi.slice(0, 155)}...`
       : `${umkm.nama}, produk ${sectionLabel} dari Kecamatan Kabola, Alor NTT. ${umkm.harga ? `Harga: ${umkm.harga}.` : ""} Program KKN-PPM UGM 2026.`,
     keywords: [umkm.nama, sectionLabel, "UMKM Alor", "produk lokal NTT", "KKN UGM Alor", umkm.kategori || ""].filter(Boolean),
-    alternates: { canonical: `https://kaboladigitalhub.alorcarita.com/umkm/${slug}` },
+    alternates: { canonical: `/umkm/${slug}` },
     openGraph: {
       title: `${umkm.nama} | ${sectionLabel} Kabola`,
       description: umkm.deskripsi ? umkm.deskripsi.slice(0, 155) : `Produk ${sectionLabel} dari Kabola, Alor NTT.`,
-      url: `https://kaboladigitalhub.alorcarita.com/umkm/${slug}`,
+      url: `/umkm/${slug}`,
       images: umkm.imageUrl ? [{ url: umkm.imageUrl, alt: umkm.nama }] : [],
     },
   };

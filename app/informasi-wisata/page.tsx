@@ -17,12 +17,12 @@ export const metadata: Metadata = {
     "wisata Kabola NTT",
     "KKN UGM Kabola",
   ],
-  alternates: { canonical: "https://kaboladigitalhub.alorcarita.com/informasi-wisata" },
+  alternates: { canonical: "/informasi-wisata" },
   openGraph: {
     title: "Informasi Wisata Alor | Kabola Digital Hub",
     description:
       "Informasi lengkap destinasi alami Kecamatan Kabola, Alor NTT. Temukan rute angkutan, spot snorkeling, dan ulasan menarik.",
-    url: "https://kaboladigitalhub.alorcarita.com/informasi-wisata",
+    url: "/informasi-wisata",
   },
 };
 

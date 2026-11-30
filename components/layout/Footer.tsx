@@ -114,12 +114,12 @@ export default function Footer() {
                 <span>+62 831-1714-9096</span>
               </a>
 
-              <a href="https://alorcarita.vercel.app" target="_blank" rel="noopener noreferrer"
+              <a href="https://alorcarita.com" target="_blank" rel="noopener noreferrer"
                 className="flex items-center gap-3 text-white/60 hover:text-white transition-colors group text-sm">
                 <div className="w-8 h-8 rounded-lg bg-white/10 border border-white/10 flex items-center justify-center group-hover:bg-kabola-teal/30 group-hover:border-kabola-teal/40 transition-all flex-shrink-0">
                   <ExternalLink className="w-3.5 h-3.5" />
                 </div>
-                <span>alorcarita.vercel.app</span>
+                <span>alorcarita.com</span>
               </a>
             </div>
 
@@ -146,7 +146,7 @@ export default function Footer() {
           <p>© {new Date().getFullYear()} Kabola Digital Hub · Kecamatan Kabola, Kabupaten Alor, NTT</p>
           <p>
             Bagian dari{" "}
-            <a href="https://alorcarita.vercel.app" target="_blank" rel="noopener noreferrer"
+            <a href="https://alorcarita.com" target="_blank" rel="noopener noreferrer"
               className="text-kabola-teal-light hover:text-white transition-colors">
               Alor Carita
             </a>

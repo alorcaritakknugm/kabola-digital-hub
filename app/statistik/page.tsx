@@ -19,13 +19,13 @@ export const metadata: Metadata = {
     "KKN UGM Kabola 2026",
   ],
   alternates: {
-    canonical: "https://kaboladigitalhub.alorcarita.com/statistik",
+    canonical: "/statistik",
   },
   openGraph: {
     title: "Statistik Wilayah Kabola | Data & Grafik Demografi Interaktif",
     description:
       "Portal statistik resmi Kecamatan Kabola dan Kelurahan Kabola, Alor NTT. Data interaktif kependudukan, gender, agama, pendidikan, dan pekerjaan.",
-    url: "https://kaboladigitalhub.alorcarita.com/statistik",
+    url: "/statistik",
   },
 };
 

@@ -15,11 +15,11 @@ export const metadata: Metadata = {
     "Kelurahan Kabola", "profil desa Kabola", "Kecamatan Kabola Alor",
     "potensi desa NTT", "administrasi Kabola", "KKN UGM Kelurahan Kabola",
   ],
-  alternates: { canonical: "https://kaboladigitalhub.alorcarita.com/kelurahan-kabola" },
+  alternates: { canonical: "/kelurahan-kabola" },
   openGraph: {
     title: "Kelurahan Kabola | Profil & Potensi Desa Alor NTT",
     description: "Profil Kelurahan Kabola sebagai pusat administrasi Kecamatan Kabola, Alor NTT.",
-    url: "https://kaboladigitalhub.alorcarita.com/kelurahan-kabola",
+    url: "/kelurahan-kabola",
   },
 };
 

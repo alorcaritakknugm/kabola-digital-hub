@@ -16,11 +16,11 @@ export const metadata: Metadata = {
     "wisata bahari Alor", "nelayan Kabola", "KKN UGM Pante Deere",
     "pantai Alor NTT",
   ],
-  alternates: { canonical: "https://kaboladigitalhub.alorcarita.com/pante-deere" },
+  alternates: { canonical: "/pante-deere" },
   openGraph: {
     title: "Desa Pante Deere | Desa Pesisir Eksotis Alor NTT",
     description: "Profil Desa Pante Deere di Kecamatan Kabola, Alor NTT.",
-    url: "https://kaboladigitalhub.alorcarita.com/pante-deere",
+    url: "/pante-deere",
   },
 };
 

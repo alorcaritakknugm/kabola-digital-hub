@@ -48,11 +48,11 @@ export async function generateMetadata({
     title: `${item.judul} - ${item.subjudul || "Informasi Wisata Alor"} | Kabola Digital Hub`,
     description: item.ringkasan,
     keywords: [item.judul, item.kategori, "wisata Alor", "Kabola Alor NTT"],
-    alternates: { canonical: `https://kaboladigitalhub.alorcarita.com/informasi-wisata/${slug}` },
+    alternates: { canonical: `/informasi-wisata/${slug}` },
     openGraph: {
       title: `${item.judul} - Informasi Wisata Alor`,
       description: item.ringkasan,
-      url: `https://kaboladigitalhub.alorcarita.com/informasi-wisata/${slug}`,
+      url: `/informasi-wisata/${slug}`,
       images: item.fotoUtama ? [{ url: item.fotoUtama, alt: item.judul }] : [],
     },
   };

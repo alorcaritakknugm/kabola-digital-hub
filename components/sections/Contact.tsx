@@ -67,8 +67,8 @@ export default function Contact() {
               {
                 icon: Globe,
                 label: "Website Tim KKN",
-                value: "alorcarita.vercel.app",
-                href: "https://alorcarita.vercel.app",
+                value: "alorcarita.com",
+                href: "https://alorcarita.com",
               },
             ].map((item, i) => (
               <SlideUp
@@ -152,7 +152,7 @@ export default function Contact() {
                 <div className="flex justify-between text-earth/60 pt-1 border-t border-earth/10">
                   <span>Website Tim</span>
                   <a
-                    href="https://alorcarita.vercel.app"
+                    href="https://alorcarita.com"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-kabola-teal font-medium hover:underline"

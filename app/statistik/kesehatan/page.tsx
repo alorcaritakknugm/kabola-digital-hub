@@ -19,13 +19,13 @@ export const metadata: Metadata = {
     "KKN UGM Kabola 2026",
   ],
   alternates: {
-    canonical: "https://kaboladigitalhub.alorcarita.com/statistik/kesehatan",
+    canonical: "/statistik/kesehatan",
   },
   openGraph: {
     title: "Statistik Kesehatan Kabola | Data CKG & Visualisasi Kesehatan",
     description:
       "Visualisasi data hasil Cek Kesehatan Gratis (CKG) masyarakat Kabola. Status gizi, tekanan darah, dan kondisi kesehatan dalam grafik interaktif.",
-    url: "https://kaboladigitalhub.alorcarita.com/statistik/kesehatan",
+    url: "/statistik/kesehatan",
   },
 };
 

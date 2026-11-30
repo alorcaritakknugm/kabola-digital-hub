@@ -12,11 +12,11 @@ export const metadata: Metadata = {
     "peta mitigasi bencana Kabola", "peta bahaya bencana Alor", "peta batas RT Kabola",
     "GIS Kabola", "KKN UGM peta digital",
   ],
-  alternates: { canonical: "https://kaboladigitalhub.alorcarita.com/peta" },
+  alternates: { canonical: "/peta" },
   openGraph: {
     title: "Album & Peta Interaktif GIS Kabola | Alor NTT",
     description: "Peta digital GIS Kelurahan Kabola & Pante Deere, Alor NTT yang mencakup administrasi, geografi, dan zonasi mitigasi bencana.",
-    url: "https://kaboladigitalhub.alorcarita.com/peta",
+    url: "/peta",
   },
 };
 

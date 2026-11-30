@@ -35,13 +35,13 @@ export const metadata: Metadata = {
     "Unduh CatatIn",
   ],
   alternates: {
-    canonical: "https://kaboladigitalhub.alorcarita.com/umkm/catatin",
+    canonical: "/umkm/catatin",
   },
   openGraph: {
     title: "CatatIn — Aplikasi Kasir (POS) & Keuangan UMKM Offline-First",
     description:
       "Aplikasi kasir POS dan pencatatan keuangan UMKM 100% offline-first untuk Android & Windows. Inovasi KKN-PPM UGM Alor Carita 2026.",
-    url: "https://kaboladigitalhub.alorcarita.com/umkm/catatin",
+    url: "/umkm/catatin",
     images: [
       {
         url: "/images/catatin.png",

@@ -29,11 +29,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
         ? `${cerita.deskripsi.slice(0, 150)}...`
         : `${cerita.judul}, cerita budaya dan tradisi Kabola, Alor NTT.`,
     keywords: [cerita.judul, "cerita Kabola", "budaya Alor", "KKN UGM Alor", cerita.tag || "", cerita.kategori || ""].filter(Boolean),
-    alternates: { canonical: `https://kaboladigitalhub.alorcarita.com/cerita-kabola/${slug}` },
+    alternates: { canonical: `/cerita-kabola/${slug}` },
     openGraph: {
       title: `${cerita.judul} | Cerita Kabola · Alor NTT`,
       description: cerita.subtitle || (cerita.deskripsi ? cerita.deskripsi.slice(0, 150) : ""),
-      url: `https://kaboladigitalhub.alorcarita.com/cerita-kabola/${slug}`,
+      url: `/cerita-kabola/${slug}`,
       type: "article",
       images: cerita.imageUrl ? [{ url: cerita.imageUrl, alt: cerita.judul }] : [],
     },
