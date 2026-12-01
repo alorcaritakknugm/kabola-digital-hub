@@ -1,6 +1,7 @@
 export const metadata = {
   title: 'Kabola Digital Hub - Sanity Studio',
   description: 'Sistem manajemen konten untuk web Kabola Digital Hub',
+  robots: { index: false, follow: false },
 }
 
 export default function StudioLayout({

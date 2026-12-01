@@ -33,6 +33,7 @@ const satoshi = localFont({
 });
 
 import { SITE_URL } from "@/lib/site";
+import JsonLd from "@/components/seo/JsonLd";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -84,21 +85,12 @@ export const metadata: Metadata = {
     title: "Kabola Digital Hub | KKN-PPM UGM 2026 · Alor NTT",
     description:
       "Platform digital resmi KKN-PPM UGM 2026 di Kecamatan Kabola, Alor, NTT. Data statistik demografi, wisata alam, UMKM lokal, cerita budaya, dan peta interaktif.",
-    images: [
-      {
-        url: "/images/og-default.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Kabola Digital Hub | KKN-PPM UGM 2026 Alor NTT",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Kabola Digital Hub | KKN-PPM UGM 2026 · Alor NTT",
     description:
       "Platform digital resmi KKN-PPM UGM 2026 di Kecamatan Kabola, Alor, NTT.",
-    images: ["/images/og-default.jpg"],
   },
   alternates: {
     canonical: SITE_URL,
@@ -113,38 +105,49 @@ export default function RootLayout({
   return (
     <html lang="id" className={`${foremost.variable} ${satoshi.variable}`}>
       <body className="font-body antialiased text-ocean-blue selection:bg-ocean-blue/20 bg-cream">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
+        <JsonLd
+          data={[
+            {
+              "@type": "WebSite",
+              "@id": `${SITE_URL}/#website`,
+              name: "Kabola Digital Hub",
+              alternateName: "Jelajah Alor Carita",
+              url: SITE_URL,
+              inLanguage: "id",
+              publisher: { "@id": `${SITE_URL}/#org` },
+            },
+            {
               "@type": "Organization",
+              "@id": `${SITE_URL}/#org`,
               name: "Kabola Digital Hub",
               alternateName: ["KKN-PPM UGM 2026 Kabola", "Alor Carita"],
               url: SITE_URL,
+              logo: `${SITE_URL}/icon.png`,
               description:
                 "Platform digital resmi program KKN-PPM UGM 2026 di Kecamatan Kabola, Kabupaten Alor, Nusa Tenggara Timur.",
               foundingDate: "2026",
               parentOrganization: {
-                "@type": "EducationalOrganization",
+                "@type": "CollegeOrUniversity",
                 name: "Universitas Gadjah Mada",
                 alternateName: "UGM",
                 url: "https://www.ugm.ac.id",
               },
-              location: {
-                "@type": "Place",
-                name: "Kecamatan Kabola",
-                address: {
-                  "@type": "PostalAddress",
-                  addressLocality: "Kecamatan Kabola",
-                  addressRegion: "Kabupaten Alor",
-                  addressCountry: "ID",
-                  addressRegionCode: "NTT",
-                },
-              },
+              areaServed: { "@id": `${SITE_URL}/#kabola` },
               sameAs: ["https://alorcarita.com"],
-            }),
-          }}
+            },
+            {
+              "@type": "Place",
+              "@id": `${SITE_URL}/#kabola`,
+              name: "Kecamatan Kabola",
+              address: {
+                "@type": "PostalAddress",
+                addressLocality: "Kecamatan Kabola",
+                addressRegion: "Kabupaten Alor, Nusa Tenggara Timur",
+                addressCountry: "ID",
+              },
+              containedInPlace: { "@type": "AdministrativeArea", name: "Kabupaten Alor" },
+            },
+          ]}
         />
         {children}
         <ScrollToTop />

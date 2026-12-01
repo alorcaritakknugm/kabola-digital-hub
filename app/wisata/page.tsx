@@ -2,6 +2,7 @@ import Navbar from "@/components/layout/Navbar";
 import Tourism from "@/components/pages/Tourism";
 import Footer from "@/components/layout/Footer";
 import type { Metadata } from "next";
+import { DEFAULT_OG_IMAGE } from "@/lib/site";
 import { client } from "@/sanity/lib/client";
 import { wisataQuery, type Wisata } from "@/sanity/lib/queries";
 
@@ -16,6 +17,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "/wisata" },
   openGraph: {
+    images: [DEFAULT_OG_IMAGE],
     title: "Kegiatan Wisata Kabola | Ekowisata & Budaya Alor NTT",
     description:
       "Jelajahi kegiatan wisata pilihan Kecamatan Kabola seperti Jejak Laut Kabola & Jejak Warisan Kabola Alor NTT.",

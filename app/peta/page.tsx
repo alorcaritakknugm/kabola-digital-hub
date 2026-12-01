@@ -2,6 +2,7 @@ import Navbar from "@/components/layout/Navbar";
 import GisMap from "@/components/pages/GisMap";
 import Footer from "@/components/layout/Footer";
 import type { Metadata } from "next";
+import { DEFAULT_OG_IMAGE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Album & Peta Interaktif GIS Kabola | Peta Wilayah Alor NTT · KKN-PPM UGM 2026",
@@ -14,6 +15,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "/peta" },
   openGraph: {
+    images: [DEFAULT_OG_IMAGE],
     title: "Album & Peta Interaktif GIS Kabola | Alor NTT",
     description: "Peta digital GIS Kelurahan Kabola & Pante Deere, Alor NTT yang mencakup administrasi, geografi, dan zonasi mitigasi bencana.",
     url: "/peta",
