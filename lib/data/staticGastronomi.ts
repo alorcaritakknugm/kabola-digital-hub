@@ -1,4 +1,6 @@
-export const staticGastronomi = [
+import type { Cerita } from "@/sanity/lib/queries";
+
+export const staticGastronomi: Cerita[] = [
   {
     _id: "cerita-jagung-titi",
     judul: "Jagung Titi",

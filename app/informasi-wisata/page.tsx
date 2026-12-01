@@ -3,7 +3,7 @@ import Footer from "@/components/layout/Footer";
 import InformasiWisataClient from "./InformasiWisataClient";
 import type { Metadata } from "next";
 import { client } from "@/sanity/lib/client";
-import { informasiWisataQuery } from "@/sanity/lib/queries";
+import { informasiWisataQuery, type InformasiWisata } from "@/sanity/lib/queries";
 
 export const metadata: Metadata = {
   title: "Informasi Wisata Alor | Kabola Digital Hub",
@@ -29,9 +29,9 @@ export const metadata: Metadata = {
 export const revalidate = 0;
 
 export default async function InformasiWisataPage() {
-  let sanityArticles: any[] = [];
+  let sanityArticles: InformasiWisata[] = [];
   try {
-    sanityArticles = await client.fetch(informasiWisataQuery);
+    sanityArticles = await client.fetch<InformasiWisata[]>(informasiWisataQuery);
   } catch (err) {
     console.error("Sanity fetch error:", err);
   }

@@ -4,16 +4,15 @@ import Link from "next/link";
 import { ArrowLeft, Calendar } from "lucide-react";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-import { INFORMASI_WISATA_LIST } from "@/data/informasiWisataData";
 import { client } from "@/sanity/lib/client";
-import { informasiWisataBySlugQuery, informasiWisataQuery } from "@/sanity/lib/queries";
+import { informasiWisataBySlugQuery, informasiWisataQuery, type InformasiWisata } from "@/sanity/lib/queries";
 import type { Metadata } from "next";
 
 export const revalidate = 0;
 
 async function getArticle(slug: string) {
   try {
-    const sanityDoc = await client.fetch(informasiWisataBySlugQuery, { slug });
+    const sanityDoc = await client.fetch<InformasiWisata | null>(informasiWisataBySlugQuery, { slug });
     if (sanityDoc) {
       return {
         id: sanityDoc._id,
@@ -70,11 +69,11 @@ export default async function InformasiWisataDetail({
     notFound();
   }
 
-  let allArticles: any[] = [];
+  let allArticles: { id: string; slug: string; judul: string; subjudul?: string; kategori: string; ringkasan?: string; fotoUtama: string }[] = [];
   try {
-    const sanityAll = await client.fetch(informasiWisataQuery);
+    const sanityAll = await client.fetch<InformasiWisata[]>(informasiWisataQuery);
     if (sanityAll && sanityAll.length > 0) {
-      allArticles = sanityAll.map((art: any) => ({
+      allArticles = sanityAll.map((art) => ({
         id: art._id,
         slug: art.slug,
         judul: art.judul,
@@ -84,7 +83,9 @@ export default async function InformasiWisataDetail({
         fotoUtama: art.fotoUtama || "/images/view-4.jpg",
       }));
     }
-  } catch (e) { }
+  } catch (e) {
+    console.error("Sanity fetch error:", e);
+  }
 
   const relatedArticles = allArticles.filter((i) => i.slug !== slug).slice(0, 4);
 
@@ -146,7 +147,7 @@ export default async function InformasiWisataDetail({
             {/* Dynamic Content Sections Looping */}
             <div className="space-y-12 bg-white rounded-3xl p-8 md:p-12 border border-kabola-teal/10 shadow-[0_2px_16px_rgba(0,0,0,0.02)] mb-12">
               {item.konten && item.konten.length > 0 ? (
-                item.konten.map((sec: any, idx: number) => (
+                item.konten.map((sec, idx) => (
                   <div key={idx} className="prose prose-lg max-w-none">
                     {sec.judulSection && (
                       <h2 className="font-title text-2xl md:text-3xl text-forest mb-4 pb-2 border-b border-sand flex items-center gap-3">
@@ -160,9 +161,12 @@ export default async function InformasiWisataDetail({
                     {sec.fotoSection && (
                       <div className="my-6">
                         <div className="w-full rounded-2xl overflow-hidden border border-slate-100 shadow-sm bg-slate-50">
-                          <img
+                          <Image
                             src={sec.fotoSection}
                             alt={sec.judulSection || `Ilustrasi ${idx + 1}`}
+                            width={0}
+                            height={0}
+                            sizes="(min-width: 1024px) 896px, 100vw"
                             className="w-full h-auto max-h-[650px] object-contain mx-auto block"
                           />
                         </div>

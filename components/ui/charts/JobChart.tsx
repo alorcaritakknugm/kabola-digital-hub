@@ -9,6 +9,7 @@ import {
   Tooltip,
   ResponsiveContainer,
   CartesianGrid,
+  type TooltipContentProps,
 } from "recharts";
 import { Search, Filter, X, SearchX } from "lucide-react";
 
@@ -56,7 +57,7 @@ export default function JobChart() {
     });
   }, [searchQuery, selectedCategory]);
 
-  const CustomTooltip = ({ active, payload }: any) => {
+  const CustomTooltip = ({ active, payload }: TooltipContentProps) => {
     if (active && payload && payload.length) {
       const data: JobItem = payload[0].payload;
       const pct = ((data.count / totalWorkers) * 100).toFixed(1);
@@ -149,13 +150,13 @@ export default function JobChart() {
                 tick={{ fill: "#0A3D62", fontSize: 10, fontWeight: 500 }}
                 width={80}
               />
-              <Tooltip content={<CustomTooltip />} />
+              <Tooltip content={CustomTooltip} />
               <Bar
                 dataKey="count"
                 radius={[0, 6, 6, 0]}
                 barSize={16}
                 fill="#198D8D"
-                onClick={(data) => setSelectedJob(selectedJob?.job === data.job ? null : data)}
+                onClick={(_, i) => setSelectedJob(selectedJob?.job === filteredData[i].job ? null : filteredData[i])}
               />
             </BarChart>
           </ResponsiveContainer>
@@ -164,7 +165,7 @@ export default function JobChart() {
         /* Empty State Message */
         <div className="py-12 sm:py-16 text-center text-earth/60 font-body border border-dashed border-kabola-teal/20 rounded-2xl bg-sand/30 my-4 space-y-2 px-4">
           <SearchX className="w-8 h-8 sm:w-10 sm:h-10 mx-auto text-kabola-teal/40" />
-          <p className="font-semibold text-forest text-sm sm:text-base">Pekerjaan "{searchQuery}" tidak ditemukan</p>
+          <p className="font-semibold text-forest text-sm sm:text-base">Pekerjaan &quot;{searchQuery}&quot; tidak ditemukan</p>
           <p className="text-xs text-earth/60 max-w-sm mx-auto">
             Tidak ada mata pencaharian yang cocok dengan kata kunci pencarian. Coba kata kunci lain atau reset filter kategori.
           </p>

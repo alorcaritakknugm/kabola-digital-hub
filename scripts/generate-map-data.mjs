@@ -1,5 +1,7 @@
-const fs = require('fs');
-const path = require('path');
+import fs from 'node:fs';
+import path from 'node:path';
+
+const __dirname = import.meta.dirname;
 
 const geojsonPath = path.join(__dirname, '..', 'Alor Kecamatan.geojson');
 const outputPath = path.join(__dirname, '..', 'data', 'alorMapPaths.ts');

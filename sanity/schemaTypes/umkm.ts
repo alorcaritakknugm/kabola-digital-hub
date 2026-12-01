@@ -1,22 +1,24 @@
-export default {
+import { defineField, defineType } from 'sanity'
+
+export const umkm = defineType({
   name: 'umkm',
   title: 'Data UMKM',
   type: 'document',
   fields: [
-    {
+    defineField({
       name: 'nama',
       title: 'Nama Produk',
       type: 'string',
       description: 'Contoh: Tenun Ikat, Kopi Robusta, dll.',
-      validation: (Rule: any) => Rule.required(),
-    },
-    {
+      validation: (Rule) => Rule.required(),
+    }),
+    defineField({
       name: 'namaIkm',
       title: 'Nama IKM',
       type: 'string',
       description: 'Nama Industri Kecil Menengah atau Unit Usaha (Contoh: Tenun Ikat Alor Bunda)',
-    },
-    {
+    }),
+    defineField({
       name: 'slug',
       title: 'Slug (URL)',
       type: 'slug',
@@ -25,15 +27,15 @@ export default {
         source: 'nama',
         maxLength: 96,
       },
-      validation: (Rule: any) => Rule.required(),
-    },
-    {
+      validation: (Rule) => Rule.required(),
+    }),
+    defineField({
       name: 'pemilik',
       title: 'Nama Pemilik',
       type: 'string',
       description: 'Nama lengkap pemilik usaha.',
-    },
-    {
+    }),
+    defineField({
       name: 'kategori',
       title: 'Kategori',
       type: 'string',
@@ -48,9 +50,9 @@ export default {
         ],
         layout: 'radio',
       },
-      validation: (Rule: any) => Rule.required(),
-    },
-    {
+      validation: (Rule) => Rule.required(),
+    }),
+    defineField({
       name: 'jenis',
       title: 'Jenis UMKM / Unit Toko',
       type: 'string',
@@ -62,22 +64,22 @@ export default {
         layout: 'radio',
       },
       initialValue: 'lokal',
-      validation: (Rule: any) => Rule.required(),
-    },
-    {
+      validation: (Rule) => Rule.required(),
+    }),
+    defineField({
       name: 'deskripsi',
       title: 'Deskripsi Produk',
       type: 'text',
       rows: 4,
       description: 'Cerita singkat tentang produk atau usaha ini (tampil di kartu dan halaman detail).',
-    },
-    {
+    }),
+    defineField({
       name: 'harga',
       title: 'Harga (Rentang / Satuan)',
       type: 'string',
       description: 'Contoh: Rp 50.000 – Rp 200.000 / lembar. Tampil di bawah kartu produk.',
-    },
-    {
+    }),
+    defineField({
       name: 'foto',
       title: 'Foto Produk Utama',
       type: 'image',
@@ -85,30 +87,30 @@ export default {
       options: {
         hotspot: true,
       },
-    },
-    {
+    }),
+    defineField({
       name: 'kontakWa',
       title: 'Nomor WhatsApp Pemilik',
       type: 'string',
       description: 'Format: 6281234567890 (awali dengan 62, tanpa tanda + atau spasi). Contoh: 628123456789',
-    },
-    {
+    }),
+    defineField({
       name: 'nib',
       title: 'NIB (Nomor Induk Berusaha)',
       type: 'string',
       description: 'Isi nomor NIB atau status (Contoh: "1234000123456" atau "Ada"). Kosongkan jika tidak ada.',
-    },
-    {
+    }),
+    defineField({
       name: 'pirt',
       title: 'P-IRT (Izin Edar Pangan)',
       type: 'string',
       description: 'Isi nomor P-IRT atau status (Contoh: "P-IRT 2065301010012-27" atau "Ada"). Kosongkan jika tidak ada.',
-    },
-    {
+    }),
+    defineField({
       name: 'halal',
       title: 'Sertifikat Halal',
       type: 'string',
       description: 'Isi nomor Sertifikat Halal atau status (Contoh: "ID5311000123456" atau "Ada"). Kosongkan jika tidak ada.',
-    },
+    }),
   ],
-}
+})

@@ -8,8 +8,8 @@ import {
   YAxis,
   Tooltip,
   ResponsiveContainer,
-  Cell,
   CartesianGrid,
+  type TooltipContentProps,
 } from "recharts";
 import { ArrowUpDown } from "lucide-react";
 
@@ -39,7 +39,7 @@ export default function EducationChart() {
 
   const totalCount = rawEducationData.reduce((acc, curr) => acc + curr.count, 0);
 
-  const CustomTooltip = ({ active, payload }: any) => {
+  const CustomTooltip = ({ active, payload }: TooltipContentProps) => {
     if (active && payload && payload.length) {
       const data: EducationItem = payload[0].payload;
       const percentage = ((data.count / totalCount) * 100).toFixed(1);
@@ -117,7 +117,7 @@ export default function EducationChart() {
               tick={{ fill: "#1a2d3d", fontSize: 10, fontWeight: 500 }}
             />
             <YAxis tick={{ fill: "#1a2d3d", fontSize: 10 }} />
-            <Tooltip content={<CustomTooltip />} />
+            <Tooltip content={CustomTooltip} />
             <Bar
               dataKey="count"
               radius={[4, 4, 0, 0]}

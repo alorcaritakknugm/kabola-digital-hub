@@ -8,7 +8,6 @@ import {
   ChevronLeft,
   ChevronRight,
   Maximize2,
-  Sparkles,
   Camera,
 } from "lucide-react";
 
@@ -153,10 +152,13 @@ export default function GaleriLightbox({ images, title = "Galeri Foto Kegiatan" 
                 }}
                 className="relative w-full h-full max-h-[75vh] flex items-center justify-center cursor-grab active:cursor-grabbing"
               >
-                <img
+                <Image
                   src={images[selectedIndex]}
                   alt={`Foto ${selectedIndex + 1}`}
-                  className="max-h-[75vh] max-w-[90vw] object-contain rounded-xl shadow-2xl"
+                  width={0}
+                  height={0}
+                  sizes="90vw"
+                  className="w-auto h-auto max-h-[75vh] max-w-[90vw] object-contain rounded-xl shadow-2xl"
                 />
               </motion.div>
 

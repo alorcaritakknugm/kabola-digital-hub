@@ -1,18 +1,16 @@
 "use client";
 
 import { useState, useRef } from "react";
-import Image from "next/image";
 import ImageWithSkeleton from "../ui/ImageWithSkeleton";
 import Link from "next/link";
+import type { Wisata } from "@/sanity/lib/queries";
 import { SlideUp } from "@/components/ui/animations/SlideUp";
 import { AnimatePresence, motion } from "framer-motion";
 import {
-  MapPin,
   Clock,
   Users,
   ArrowRight,
   PhoneCall,
-  QrCode,
   Search,
   Compass,
   ChevronLeft,
@@ -38,7 +36,7 @@ const CATEGORIES = [
   { id: "Budaya", label: "Wisata Budaya" },
 ];
 
-const DEFAULT_PAKET_WISATA = [
+const DEFAULT_PAKET_WISATA: Wisata[] = [
   {
     _id: "jejak-laut-kabola",
     nama: "Jejak Laut Kabola",
@@ -98,7 +96,7 @@ Ketika langkah kaki meninggalkan Monbang, yang tertinggal bukan hanya foto atau 
   },
 ];
 
-export default function Tourism({ wisataList = [] }: { wisataList?: any[] }) {
+export default function Tourism({ wisataList = [] }: { wisataList?: Wisata[] }) {
   const [searchQuery, setSearchQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState("Semua");
   const [currentPage, setCurrentPage] = useState(1);
@@ -251,7 +249,7 @@ export default function Tourism({ wisataList = [] }: { wisataList?: any[] }) {
                   className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12"
                 >
                   {paginatedList.map((pkg) => {
-                    const slug = pkg.slug?.current || pkg.slug || pkg._id;
+                    const slug = pkg.slug;
                     const posterSrc = pkg.imageUrl || `/images/poster-${slug}.png`;
                     const waNumber = pkg.kontakWa || "6283117149096";
                     const pengelolaName = pkg.namaPengelola || "Pengelola Wisata";
@@ -417,7 +415,7 @@ export default function Tourism({ wisataList = [] }: { wisataList?: any[] }) {
                       Pencarian Tidak Ditemukan
                     </span>
                     <p className="text-earth/60 text-sm leading-relaxed max-w-sm mx-auto mb-4">
-                      Maaf, tidak ada kegiatan wisata yang sesuai dengan kata kunci "{searchQuery}".
+                      Maaf, tidak ada kegiatan wisata yang sesuai dengan kata kunci &quot;{searchQuery}&quot;.
                     </p>
                     <button
                       onClick={() => setSearchQuery("")}

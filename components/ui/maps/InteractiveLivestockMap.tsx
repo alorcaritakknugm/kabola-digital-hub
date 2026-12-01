@@ -13,7 +13,6 @@ import {
   ClusterDetail,
 } from "@/data/livestockData";
 import {
-  MapPin,
   Info,
   ZoomIn,
   ZoomOut,
@@ -22,7 +21,6 @@ import {
   X,
   Layers,
   BarChart2,
-  Sparkles,
   Hand,
   MousePointer2,
 } from "lucide-react";
@@ -53,14 +51,14 @@ export default function InteractiveLivestockMap() {
   const [activeTool, setActiveTool] = useState<Tool>("select");
 
   // Pan drag state
-  const isPanningRef = useRef(false);
+  const [isPanning, setIsPanning] = useState(false);
   const lastPointerRef = useRef<{ x: number; y: number } | null>(null);
   const mapContainerRef = useRef<HTMLDivElement>(null);
 
   // Global window listeners for smooth drag ending
   useEffect(() => {
     const handleGlobalPointerUp = () => {
-      isPanningRef.current = false;
+      setIsPanning(false);
       lastPointerRef.current = null;
     };
     window.addEventListener("pointerup", handleGlobalPointerUp);
@@ -75,7 +73,7 @@ export default function InteractiveLivestockMap() {
   const onPointerDown = useCallback(
     (e: React.PointerEvent) => {
       if (activeTool !== "pan") return;
-      isPanningRef.current = true;
+      setIsPanning(true);
       lastPointerRef.current = { x: e.clientX, y: e.clientY };
     },
     [activeTool]
@@ -83,17 +81,17 @@ export default function InteractiveLivestockMap() {
 
   const onPointerMove = useCallback(
     (e: React.PointerEvent) => {
-      if (!isPanningRef.current || !lastPointerRef.current) return;
+      if (!isPanning || !lastPointerRef.current) return;
       const dx = e.clientX - lastPointerRef.current.x;
       const dy = e.clientY - lastPointerRef.current.y;
       lastPointerRef.current = { x: e.clientX, y: e.clientY };
       setPanOffset((prev) => ({ x: prev.x + dx, y: prev.y + dy }));
     },
-    []
+    [isPanning]
   );
 
   const onPointerUp = useCallback(() => {
-    isPanningRef.current = false;
+    setIsPanning(false);
     lastPointerRef.current = null;
   }, []);
 
@@ -312,7 +310,7 @@ export default function InteractiveLivestockMap() {
         ref={mapContainerRef}
         className="relative w-full bg-gradient-to-b from-[#EBF7F8] to-[#D6EEF0] overflow-hidden select-none"
         style={{
-          cursor: isPanMode ? (isPanningRef.current ? "grabbing" : "grab") : "default",
+          cursor: isPanMode ? (isPanning ? "grabbing" : "grab") : "default",
           touchAction: isPanMode ? "none" : "pan-y",
           minHeight: "260px",
           height: "clamp(260px, 50vw, 500px)",
@@ -339,7 +337,7 @@ export default function InteractiveLivestockMap() {
             style={{
               transform: `translate(${panOffset.x}px, ${panOffset.y}px) scale(${zoomScale})`,
               transformOrigin: "center center",
-              transition: isPanningRef.current ? "none" : "transform 0.2s ease-out",
+              transition: isPanning ? "none" : "transform 0.2s ease-out",
               maxHeight: "100%",
               userSelect: "none",
             }}

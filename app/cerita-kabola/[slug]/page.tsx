@@ -1,10 +1,11 @@
 import { notFound } from "next/navigation";
 import { ArrowLeft, Tag, ChevronLeft, ChevronRight } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { client } from "@/sanity/lib/client";
-import { ceritaKabolaBySlugQuery } from "@/sanity/lib/queries";
+import { ceritaKabolaBySlugQuery, type Cerita, type KontenSection } from "@/sanity/lib/queries";
 import type { Metadata } from "next";
 import { staticGastronomi } from "@/lib/data/staticGastronomi";
 
@@ -14,11 +15,9 @@ const SECTIONS_PER_PAGE = 2;
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  let cerita = await client.fetch(ceritaKabolaBySlugQuery, { slug });
-  
-  if (!cerita) {
-    cerita = staticGastronomi.find(item => item.slug === slug);
-  }
+  const cerita =
+    (await client.fetch<Cerita | null>(ceritaKabolaBySlugQuery, { slug })) ??
+    staticGastronomi.find((item) => item.slug === slug);
 
   if (!cerita) return { title: "Cerita Kabola | Kabola Digital Hub" };
   return {
@@ -54,15 +53,15 @@ export default async function CeritaKabolaDetail({
   // Parse page param (1-indexed)
   const rawPage = Number(resolvedSearchParams.page ?? 1);
 
-  let cerita: any = null;
+  let cerita: Cerita | null = null;
   try {
-    cerita = await client.fetch(ceritaKabolaBySlugQuery, { slug: resolvedParams.slug });
+    cerita = await client.fetch<Cerita | null>(ceritaKabolaBySlugQuery, { slug: resolvedParams.slug });
   } catch (e) {
     console.error("Sanity fetch error ceritaKabolaBySlug:", e);
   }
 
   if (!cerita) {
-    cerita = staticGastronomi.find(item => item.slug === resolvedParams.slug);
+    cerita = staticGastronomi.find((item) => item.slug === resolvedParams.slug) ?? null;
   }
 
   if (!cerita) {
@@ -94,19 +93,20 @@ export default async function CeritaKabolaDetail({
   const displayImage = cerita.imageUrl || getFallbackImage(resolvedParams.slug, cerita.kategori);
 
   // ── Pagination logic ─────────────────────────────────────────────
-  const hasKonten = cerita.konten && cerita.konten.length > 0;
-  const totalSections = hasKonten ? cerita.konten.length : 0;
+  const konten = cerita.konten ?? [];
+  const hasKonten = konten.length > 0;
+  const totalSections = konten.length;
   const totalPages = hasKonten ? Math.ceil(totalSections / SECTIONS_PER_PAGE) : 1;
   const paginated = totalPages > 1; // only paginate if more than 1 page needed
   const currentPage = Math.min(Math.max(rawPage, 1), totalPages);
 
-  const currentSections: any[] = hasKonten
+  const currentSections: KontenSection[] = hasKonten
     ? paginated
-      ? cerita.konten.slice(
+      ? konten.slice(
           (currentPage - 1) * SECTIONS_PER_PAGE,
           currentPage * SECTIONS_PER_PAGE
         )
-      : cerita.konten
+      : konten
     : [];
 
   // Build URL helper preserving from param
@@ -146,9 +146,12 @@ export default async function CeritaKabolaDetail({
           {currentPage === 1 && (
             <div className="mb-12">
               <div className="w-full rounded-3xl overflow-hidden shadow-xl shadow-kabola-teal/5 border border-kabola-teal/10 bg-slate-50">
-                <img
+                <Image
                   src={displayImage}
                   alt={cerita.judul}
+                  width={0}
+                  height={0}
+                  sizes="(min-width: 1024px) 896px, 100vw"
                   className="w-full h-auto max-h-[700px] object-contain mx-auto block"
                 />
               </div>
@@ -168,7 +171,7 @@ export default async function CeritaKabolaDetail({
 
             {hasKonten ? (
               <div className="space-y-10">
-                {currentSections.map((sec: any, idx: number) => (
+                {currentSections.map((sec, idx) => (
                   <div key={idx} className="prose prose-lg max-w-none">
                     {sec.judulSection && (
                       <h2 className="font-title text-2xl md:text-3xl text-forest mb-4 pb-2 border-b border-sand flex items-center gap-3">
@@ -182,9 +185,12 @@ export default async function CeritaKabolaDetail({
                     {sec.fotoSection && (
                       <div className="my-6">
                         <div className="w-full rounded-2xl overflow-hidden border border-slate-100 shadow-sm bg-slate-50">
-                          <img
+                          <Image
                             src={sec.fotoSection}
                             alt={sec.judulSection || `Ilustrasi ${idx + 1}`}
+                            width={0}
+                            height={0}
+                            sizes="(min-width: 1024px) 896px, 100vw"
                             className="w-full h-auto max-h-[650px] object-contain mx-auto block"
                           />
                         </div>

@@ -4,6 +4,9 @@ import React, { useState } from "react";
 import {
   PieChart, Pie, Cell, Tooltip as PieTooltip, ResponsiveContainer,
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip as BarTooltip,
+  type LabelProps,
+  type PieLabelRenderProps,
+  type TooltipContentProps,
 } from "recharts";
 import { motion } from "framer-motion";
 import { Percent, Hash } from "lucide-react";
@@ -35,7 +38,7 @@ export default function CKGDemografisChart() {
   const [viewMode, setViewMode]         = useState<"percent" | "count">("percent");
 
   // Tooltips
-  const GenderTooltip = ({ active, payload }: any) => {
+  const GenderTooltip = ({ active, payload }: TooltipContentProps) => {
     if (!active || !payload?.length) return null;
     const d: GenderItem = payload[0].payload;
     return (
@@ -47,7 +50,7 @@ export default function CKGDemografisChart() {
     );
   };
 
-  const AgeTooltip = ({ active, payload }: any) => {
+  const AgeTooltip = ({ active, payload }: TooltipContentProps) => {
     if (!active || !payload?.length) return null;
     const d: AgeItem = payload[0].payload;
     const pct = ((d.frekuensi / totalAge) * 100).toFixed(1);
@@ -61,7 +64,7 @@ export default function CKGDemografisChart() {
   };
 
   // Pie label
-  const renderPieLabel = ({ cx, cy, midAngle, innerRadius, outerRadius, index }: any) => {
+  const renderPieLabel = ({ cx, cy, midAngle = 0, innerRadius, outerRadius, index }: PieLabelRenderProps) => {
     const RADIAN = Math.PI / 180;
     const r = innerRadius + (outerRadius - innerRadius) * 0.5;
     const x = cx + r * Math.cos(-midAngle * RADIAN);
@@ -76,10 +79,10 @@ export default function CKGDemografisChart() {
   };
 
   // Bar label
-  const BarLabel = ({ x, y, width, value }: any) => {
-    if (value < 2) return null;
+  const BarLabel = ({ x, y, width, value }: LabelProps) => {
+    if (Number(value) < 2) return null;
     return (
-      <text x={x + width / 2} y={y - 5} textAnchor="middle"
+      <text x={Number(x) + Number(width) / 2} y={Number(y) - 5} textAnchor="middle"
         fill="#0A3D62" fontSize={9} fontWeight={600}>{value}</text>
     );
   };
@@ -127,13 +130,13 @@ export default function CKGDemografisChart() {
                     dataKey="value" stroke="#fff" strokeWidth={2}
                     labelLine={false} label={renderPieLabel}
                     isAnimationActive={false}
-                    onClick={(d) => setActiveGender(activeGender?.name === d.name ? null : d)}
+                    onClick={(_, i) => setActiveGender(activeGender?.name === genderData[i].name ? null : genderData[i])}
                   >
                     {genderData.map((entry, i) => (
                       <Cell key={i} fill={entry.color} className="cursor-pointer hover:opacity-85" />
                     ))}
                   </Pie>
-                  <PieTooltip content={<GenderTooltip />} />
+                  <PieTooltip content={GenderTooltip} />
                 </PieChart>
               </ResponsiveContainer>
             </div>
@@ -190,9 +193,9 @@ export default function CKGDemografisChart() {
                   axisLine={false} tickLine={false} />
                 <YAxis tick={{ fill: "#1a2d3d", fontSize: 9 }} axisLine={false} tickLine={false}
                   allowDecimals={false} />
-                <BarTooltip content={<AgeTooltip />} cursor={{ fill: "rgba(25,141,141,0.07)" }} />
-                <Bar dataKey="frekuensi" radius={[5, 5, 0, 0]} label={<BarLabel />}
-                  onMouseEnter={(d) => setActiveAge(d.range)}
+                <BarTooltip content={AgeTooltip} cursor={{ fill: "rgba(25,141,141,0.07)" }} />
+                <Bar dataKey="frekuensi" radius={[5, 5, 0, 0]} label={BarLabel}
+                  onMouseEnter={(_, i) => setActiveAge(ageData[i].range)}
                   onMouseLeave={() => setActiveAge(null)}>
                   {ageData.map((entry, i) => (
                     <Cell key={i} fill="#198D8D"

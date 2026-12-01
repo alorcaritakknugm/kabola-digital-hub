@@ -10,6 +10,8 @@ import {
   ResponsiveContainer,
   CartesianGrid,
   Cell,
+  type LabelProps,
+  type TooltipContentProps,
 } from "recharts";
 import { motion } from "framer-motion";
 
@@ -52,7 +54,7 @@ const totalPeserta = bpData.reduce((s, d) => s + d.jumlah, 0);
 export default function BloodPressureChart() {
   const [activeBar, setActiveBar] = useState<string | null>(null);
 
-  const CustomTooltip = ({ active, payload }: any) => {
+  const CustomTooltip = ({ active, payload }: TooltipContentProps) => {
     if (active && payload && payload.length) {
       const data: BPData = payload[0].payload;
       const pct = ((data.jumlah / totalPeserta) * 100).toFixed(1);
@@ -76,12 +78,11 @@ export default function BloodPressureChart() {
     return null;
   };
 
-  const CustomLabel = (props: any) => {
-    const { x, y, width, value } = props;
+  const CustomLabel = ({ x, y, width, value }: LabelProps) => {
     return (
       <text
-        x={x + width / 2}
-        y={y - 6}
+        x={Number(x) + Number(width) / 2}
+        y={Number(y) - 6}
         textAnchor="middle"
         fill="#0A3D62"
         fontSize={11}
@@ -123,12 +124,12 @@ export default function BloodPressureChart() {
               tickLine={false}
               allowDecimals={false}
             />
-            <Tooltip content={<CustomTooltip />} cursor={{ fill: "rgba(25,141,141,0.07)" }} />
+            <Tooltip content={CustomTooltip} cursor={{ fill: "rgba(25,141,141,0.07)" }} />
             <Bar
               dataKey="jumlah"
               radius={[6, 6, 0, 0]}
-              label={<CustomLabel />}
-              onMouseEnter={(data) => setActiveBar(data.kategori)}
+              label={CustomLabel}
+              onMouseEnter={(_, i) => setActiveBar(bpData[i].kategori)}
               onMouseLeave={() => setActiveBar(null)}
             >
               {bpData.map((entry, index) => (

@@ -4,7 +4,7 @@ import Footer from "@/components/layout/Footer";
 import type { Metadata } from "next";
 
 import { client } from "@/sanity/lib/client";
-import { ceritaKabolaQuery } from "@/sanity/lib/queries";
+import { ceritaKabolaQuery, type Cerita } from "@/sanity/lib/queries";
 
 export const metadata: Metadata = {
   title: "Cerita Kabola | Budaya, Tradisi & Kearifan Lokal Alor NTT",
@@ -28,10 +28,15 @@ export const revalidate = 0;
 
 import { staticGastronomi } from "@/lib/data/staticGastronomi";
 
-export default async function CeritaKabolaPage() {
-  let sanityList: any[] = [];
+export default async function CeritaKabolaPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+}) {
+  const { tab } = await searchParams;
+  let sanityList: Cerita[] = [];
   try {
-    const res = await client.fetch(ceritaKabolaQuery);
+    const res = await client.fetch<Cerita[]>(ceritaKabolaQuery);
     if (Array.isArray(res)) {
       sanityList = res;
     }
@@ -43,7 +48,7 @@ export default async function CeritaKabolaPage() {
   return (
     <main className="min-h-screen bg-sand">
       <Navbar />
-      <CeritaKabola ceritaKabolaList={ceritaKabolaList} />
+      <CeritaKabola ceritaKabolaList={ceritaKabolaList} initialTab={typeof tab === "string" ? tab : undefined} />
       <Footer />
     </main>
   );

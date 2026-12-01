@@ -10,6 +10,8 @@ import {
   ResponsiveContainer,
   CartesianGrid,
   Cell,
+  type LabelProps,
+  type TooltipContentProps,
 } from "recharts";
 
 type Animal = "Sapi" | "Kambing" | "Babi" | "Ayam";
@@ -32,7 +34,7 @@ export default function LivestockChart() {
   const [activeAnimal, setActiveAnimal] = useState<Animal>("Ayam");
   const [activeBar, setActiveBar] = useState<string | null>(null);
 
-  const CustomTooltip = ({ active, payload, label }: any) => {
+  const CustomTooltip = ({ active, payload, label }: TooltipContentProps) => {
     if (active && payload && payload.length) {
       const value = payload[0].value;
       return (
@@ -48,12 +50,11 @@ export default function LivestockChart() {
     return null;
   };
 
-  const CustomLabel = (props: any) => {
-    const { x, y, width, value } = props;
+  const CustomLabel = ({ x, y, width, value }: LabelProps) => {
     return (
       <text
-        x={x + width / 2}
-        y={y - 8}
+        x={Number(x) + Number(width) / 2}
+        y={Number(y) - 8}
         textAnchor="middle"
         fill="#0A3D62"
         fontSize={11}
@@ -116,14 +117,14 @@ export default function LivestockChart() {
               allowDecimals={false}
             />
             <Tooltip
-              content={<CustomTooltip />}
+              content={CustomTooltip}
               cursor={{ fill: "rgba(25,141,141,0.07)" }}
             />
             <Bar
               dataKey={activeAnimal}
               radius={[6, 6, 0, 0]}
-              label={<CustomLabel />}
-              onMouseEnter={(d) => setActiveBar(d.year)}
+              label={CustomLabel}
+              onMouseEnter={(_, i) => setActiveBar(data[i].year)}
               onMouseLeave={() => setActiveBar(null)}
               animationDuration={1000}
             >

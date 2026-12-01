@@ -94,13 +94,13 @@ export default function Hero() {
         { top: "40%", right: "8%", delay: 1.5 },
         { top: "70%", left: "20%", delay: 3 },
         { top: "30%", right: "20%", delay: 2 },
-      ].map((pos, i) => (
+      ].map(({ delay, ...pos }, i) => (
         <motion.div
           key={i}
           className="absolute z-20 pointer-events-none"
-          style={pos as any}
+          style={pos}
           animate={{ opacity: [0.3, 0.7, 0.3], scale: [0.8, 1.2, 0.8] }}
-          transition={{ duration: 3 + i, repeat: Infinity, delay: pos.delay }}
+          transition={{ duration: 3 + i, repeat: Infinity, delay }}
         >
           <Sparkles className="w-4 h-4 text-kabola-teal-light" />
         </motion.div>

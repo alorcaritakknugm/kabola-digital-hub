@@ -2,7 +2,6 @@ import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import {
-  MapPin,
   Clock,
   Users,
   PhoneCall,
@@ -17,7 +16,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import GaleriLightbox from "@/components/ui/GaleriLightbox";
 import { client } from "@/sanity/lib/client";
-import { wisataBySlugQuery } from "@/sanity/lib/queries";
+import { wisataBySlugQuery, type Wisata } from "@/sanity/lib/queries";
 import type { Metadata } from "next";
 
 export const revalidate = 0;
@@ -28,7 +27,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const wisata = await client.fetch(wisataBySlugQuery, { slug });
+  const wisata = await client.fetch<Wisata | null>(wisataBySlugQuery, { slug });
   if (!wisata) return { title: "Kegiatan Wisata | Kabola Digital Hub" };
   return {
     title: `${wisata.nama} | Kegiatan Wisata Alor NTT · Kabola Digital Hub`,
@@ -46,9 +45,8 @@ export async function generateMetadata({
   };
 }
 
-const DEFAULT_PAKET_MAP: Record<string, any> = {
+const DEFAULT_PAKET_MAP: Record<string, Wisata> = {
   "jejak-laut-kabola": {
-    id: "jejak-laut-kabola",
     nama: "Jejak Laut Kabola",
     slug: "jejak-laut-kabola",
     kategori: "Ekowisata Bahari",
@@ -76,7 +74,7 @@ Ketika perahu kembali, apapun rute yang dipilih, yang tertinggal bukan hanya cer
     hargaTiket: "Hubungi Pengelola",
     namaPengelola: "Pak One",
     kontakWa: "6281236978212",
-    fotoUtama: "/images/poster-jejak-laut-kabola.png",
+    imageUrl: "/images/poster-jejak-laut-kabola.png",
     lokasiMaps: "https://maps.google.com/?q=Pantai+Mali+Kabola+Alor",
     galleryUrls: [
       "/images/poster-jejak-laut-kabola.png",
@@ -87,7 +85,6 @@ Ketika perahu kembali, apapun rute yang dipilih, yang tertinggal bukan hanya cer
     ],
   },
   "jejak-warisan-kabola": {
-    id: "jejak-warisan-kabola",
     nama: "Jejak Warisan Kabola",
     slug: "jejak-warisan-kabola",
     kategori: "Wisata Budaya",
@@ -108,7 +105,7 @@ Ketika langkah kaki meninggalkan Monbang, yang tertinggal bukan hanya foto atau 
     hargaTiket: "Hubungi Pengelola",
     namaPengelola: "Pak Moses",
     kontakWa: "6281338619737",
-    fotoUtama: "/images/poster-jejak-warisan-kabola.png",
+    imageUrl: "/images/poster-jejak-warisan-kabola.png",
     lokasiMaps: "https://maps.google.com/?q=Kampung+Tradisional+Monbang+Kabola+Alor",
     galleryUrls: [
       "/images/poster-jejak-warisan-kabola.png",
@@ -134,7 +131,7 @@ function getEmbedMapUrl(lokasiMaps?: string, namaWisata?: string, slug?: string)
       if (q) {
         return `https://maps.google.com/maps?q=${encodeURIComponent(q)}&t=&z=14&ie=UTF8&iwloc=&output=embed`;
       }
-    } catch (e) {
+    } catch {
       return `https://maps.google.com/maps?q=${encodeURIComponent(lokasiMaps)}&t=&z=14&ie=UTF8&iwloc=&output=embed`;
     }
   }
@@ -148,9 +145,9 @@ export default async function WisataDetail({
   params: Promise<{ slug: string }>;
 }) {
   const resolvedParams = await params;
-  let wisata: any = null;
+  let wisata: Wisata | null = null;
   try {
-    wisata = await client.fetch(wisataBySlugQuery, { slug: resolvedParams.slug });
+    wisata = await client.fetch<Wisata | null>(wisataBySlugQuery, { slug: resolvedParams.slug });
   } catch (e) {
     console.error("Sanity fetch error wisataBySlug:", e);
   }
@@ -164,7 +161,7 @@ export default async function WisataDetail({
   }
 
   const displayImage =
-    wisata.imageUrl || wisata.fotoUtama || `/images/poster-${resolvedParams.slug}.png`;
+    wisata.imageUrl || `/images/poster-${resolvedParams.slug}.png`;
   const waNumber = wisata.kontakWa || "6283117149096";
   const pengelolaName = wisata.namaPengelola || "Pengelola Kegiatan Wisata";
   const embedMapUrl = getEmbedMapUrl(wisata.lokasiMaps, wisata.nama, resolvedParams.slug);
@@ -239,9 +236,12 @@ export default async function WisataDetail({
                 {/* Poster / Hero Image Display */}
                 <div className="bg-white rounded-3xl p-3 md:p-4 border border-kabola-teal/10 shadow-[0_2px_16px_rgba(0,0,0,0.02)]">
                   <div className="w-full rounded-2xl overflow-hidden bg-slate-50 border border-slate-100">
-                    <img
+                    <Image
                       src={displayImage}
                       alt={wisata.nama}
+                      width={0}
+                      height={0}
+                      sizes="(min-width: 1024px) 896px, 100vw"
                       className="w-full h-auto max-h-[700px] object-contain mx-auto block"
                     />
                   </div>
@@ -271,7 +271,7 @@ export default async function WisataDetail({
                       </h3>
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                      {(wisata.highlights || wisata.fasilitas).map((item: string, index: number) => (
+                      {(wisata.highlights || wisata.fasilitas || []).map((item, index) => (
                         <div
                           key={index}
                           className="flex items-start gap-3 bg-sand/60 p-4 rounded-2xl border border-kabola-teal/10 hover:border-kabola-teal/30 transition-colors"
