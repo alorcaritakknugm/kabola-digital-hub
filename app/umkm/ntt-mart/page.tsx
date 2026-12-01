@@ -6,6 +6,7 @@ import Link from "next/link";
 import { client } from "@/sanity/lib/client";
 import { nttMartQuery, type Umkm } from "@/sanity/lib/queries";
 import type { Metadata } from "next";
+import { DEFAULT_OG_IMAGE } from "@/lib/site";
 import UmkmGrid from "@/components/pages/UmkmGrid";
 
 export const revalidate = 0;
@@ -20,6 +21,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "/umkm/ntt-mart" },
   openGraph: {
+    images: [DEFAULT_OG_IMAGE],
     title: "NTT Mart by Dekranasda Alor | Produk Pilihan NTT",
     description: "Produk pilihan khas NTT tersedia di NTT Mart by Dekranasda Alor, Kabupaten Alor.",
     url: "/umkm/ntt-mart",

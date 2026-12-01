@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DEFAULT_OG_IMAGE } from "@/lib/site";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import StatistikKesehatanView from "@/components/pages/StatistikKesehatanView";
@@ -22,6 +23,7 @@ export const metadata: Metadata = {
     canonical: "/statistik/kesehatan",
   },
   openGraph: {
+    images: [DEFAULT_OG_IMAGE],
     title: "Statistik Kesehatan Kabola | Data CKG & Visualisasi Kesehatan",
     description:
       "Visualisasi data hasil Cek Kesehatan Gratis (CKG) masyarakat Kabola. Status gizi, tekanan darah, dan kondisi kesehatan dalam grafik interaktif.",

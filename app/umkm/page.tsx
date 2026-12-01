@@ -6,6 +6,7 @@ import Link from "next/link";
 import { client } from "@/sanity/lib/client";
 import { umkmLokalQuery, type Umkm } from "@/sanity/lib/queries";
 import type { Metadata } from "next";
+import { DEFAULT_OG_IMAGE } from "@/lib/site";
 import UmkmGrid from "@/components/pages/UmkmGrid";
 
 export const revalidate = 0;
@@ -20,6 +21,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "/umkm" },
   openGraph: {
+    images: [DEFAULT_OG_IMAGE],
     title: "Katalog UMKM Lokal Kabola, Alor | Kabola Digital Hub",
     description: "Produk kerajinan, kuliner, dan karya warga asli Kabola, Alor NTT.",
     url: "/umkm",

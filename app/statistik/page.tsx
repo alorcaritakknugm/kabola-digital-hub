@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DEFAULT_OG_IMAGE } from "@/lib/site";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import StatistikView from "@/components/pages/StatistikView";
@@ -22,6 +23,7 @@ export const metadata: Metadata = {
     canonical: "/statistik",
   },
   openGraph: {
+    images: [DEFAULT_OG_IMAGE],
     title: "Statistik Wilayah Kabola | Data & Grafik Demografi Interaktif",
     description:
       "Portal statistik resmi Kecamatan Kabola dan Kelurahan Kabola, Alor NTT. Data interaktif kependudukan, gender, agama, pendidikan, dan pekerjaan.",

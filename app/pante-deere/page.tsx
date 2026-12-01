@@ -6,6 +6,7 @@ import Link from "next/link";
 import { client } from "@/sanity/lib/client";
 import { profilDesaQuery, type ProfilDesa } from "@/sanity/lib/queries";
 import type { Metadata } from "next";
+import { DEFAULT_OG_IMAGE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Desa Pante Deere | Desa Pesisir Eksotis Alor NTT · KKN-PPM UGM 2026",
@@ -18,6 +19,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "/pante-deere" },
   openGraph: {
+    images: [DEFAULT_OG_IMAGE],
     title: "Desa Pante Deere | Desa Pesisir Eksotis Alor NTT",
     description: "Profil Desa Pante Deere di Kecamatan Kabola, Alor NTT.",
     url: "/pante-deere",

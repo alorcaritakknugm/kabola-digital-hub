@@ -7,6 +7,8 @@ import Footer from "@/components/layout/Footer";
 import { client } from "@/sanity/lib/client";
 import { informasiWisataBySlugQuery, informasiWisataQuery, type InformasiWisata } from "@/sanity/lib/queries";
 import type { Metadata } from "next";
+import { DEFAULT_OG_IMAGE } from "@/lib/site";
+import JsonLd, { absUrl, breadcrumb } from "@/components/seo/JsonLd";
 
 export const revalidate = 0;
 
@@ -52,7 +54,7 @@ export async function generateMetadata({
       title: `${item.judul} - Informasi Wisata Alor`,
       description: item.ringkasan,
       url: `/informasi-wisata/${slug}`,
-      images: item.fotoUtama ? [{ url: item.fotoUtama, alt: item.judul }] : [],
+      images: [item.fotoUtama ? { url: item.fotoUtama, alt: item.judul } : DEFAULT_OG_IMAGE],
     },
   };
 }
@@ -91,6 +93,24 @@ export default async function InformasiWisataDetail({
 
   return (
     <main className="min-h-screen bg-sand flex flex-col justify-between">
+      <JsonLd
+        data={[
+          {
+            "@type": "Article",
+            headline: item.judul,
+            alternativeHeadline: item.subjudul,
+            description: item.ringkasan,
+            image: absUrl(item.fotoUtama),
+            url: absUrl(`/informasi-wisata/${item.slug}`),
+            inLanguage: "id",
+            dateModified: item.tanggalDiperbarui,
+            keywords: item.tags?.join(", "),
+            author: { "@type": "Organization", name: "Tim KKN-PPM UGM 2026 Kabola", url: "https://alorcarita.com" },
+            publisher: { "@type": "Organization", name: "Kabola Digital Hub", url: absUrl("/") },
+          },
+          breadcrumb([{ name: "Informasi Wisata", path: "/informasi-wisata" }, { name: item.judul, path: `/informasi-wisata/${item.slug}` }]),
+        ]}
+      />
       <div>
         <Navbar />
 

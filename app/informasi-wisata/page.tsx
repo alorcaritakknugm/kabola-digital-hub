@@ -2,6 +2,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import InformasiWisataClient from "./InformasiWisataClient";
 import type { Metadata } from "next";
+import { DEFAULT_OG_IMAGE } from "@/lib/site";
 import { client } from "@/sanity/lib/client";
 import { informasiWisataQuery, type InformasiWisata } from "@/sanity/lib/queries";
 
@@ -19,6 +20,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "/informasi-wisata" },
   openGraph: {
+    images: [DEFAULT_OG_IMAGE],
     title: "Informasi Wisata Alor | Kabola Digital Hub",
     description:
       "Informasi lengkap destinasi alami Kecamatan Kabola, Alor NTT. Temukan rute angkutan, spot snorkeling, dan ulasan menarik.",

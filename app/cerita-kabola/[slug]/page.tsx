@@ -7,6 +7,8 @@ import Footer from "@/components/layout/Footer";
 import { client } from "@/sanity/lib/client";
 import { ceritaKabolaBySlugQuery, type Cerita, type KontenSection } from "@/sanity/lib/queries";
 import type { Metadata } from "next";
+import { DEFAULT_OG_IMAGE } from "@/lib/site";
+import JsonLd, { absUrl, breadcrumb } from "@/components/seo/JsonLd";
 import { staticGastronomi } from "@/lib/data/staticGastronomi";
 
 export const revalidate = 0;
@@ -34,7 +36,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       description: cerita.subtitle || (cerita.deskripsi ? cerita.deskripsi.slice(0, 150) : ""),
       url: `/cerita-kabola/${slug}`,
       type: "article",
-      images: cerita.imageUrl ? [{ url: cerita.imageUrl, alt: cerita.judul }] : [],
+      images: [cerita.imageUrl ? { url: cerita.imageUrl, alt: cerita.judul } : DEFAULT_OG_IMAGE],
     },
   };
 }
@@ -115,6 +117,22 @@ export default async function CeritaKabolaDetail({
 
   return (
     <main className="min-h-screen bg-sand selection:bg-kabola-teal/20">
+      <JsonLd
+        data={[
+          {
+            "@type": "Article",
+            headline: cerita.judul,
+            description: cerita.deskripsi,
+            image: absUrl(displayImage),
+            url: absUrl(`/cerita-kabola/${cerita.slug}`),
+            inLanguage: "id",
+            about: cerita.kategori,
+            author: { "@type": "Organization", name: "Tim KKN-PPM UGM 2026 Kabola", url: "https://alorcarita.com" },
+            publisher: { "@type": "Organization", name: "Kabola Digital Hub", url: absUrl("/") },
+          },
+          breadcrumb([{ name: "Cerita Kabola", path: "/cerita-kabola" }, { name: cerita.judul, path: `/cerita-kabola/${cerita.slug}` }]),
+        ]}
+      />
       <Navbar />
 
       <article className="pt-32 pb-20 md:pt-40 md:pb-32 dot-pattern">

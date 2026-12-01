@@ -2,6 +2,7 @@ import Navbar from "@/components/layout/Navbar";
 import CeritaKabola from "@/components/pages/CeritaKabola";
 import Footer from "@/components/layout/Footer";
 import type { Metadata } from "next";
+import { DEFAULT_OG_IMAGE } from "@/lib/site";
 
 import { client } from "@/sanity/lib/client";
 import { ceritaKabolaQuery, type Cerita } from "@/sanity/lib/queries";
@@ -17,6 +18,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "/cerita-kabola" },
   openGraph: {
+    images: [DEFAULT_OG_IMAGE],
     title: "Cerita Kabola | Budaya & Kearifan Lokal Alor NTT",
     description:
       "Jelajahi kekayaan budaya, gastronomi, dan tradisi lisan Kabola, Alor NTT dalam program KKN-PPM UGM 2026.",

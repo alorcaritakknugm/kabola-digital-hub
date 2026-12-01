@@ -7,6 +7,8 @@ import Footer from "@/components/layout/Footer";
 import { client } from "@/sanity/lib/client";
 import { umkmBySlugQuery, type Umkm } from "@/sanity/lib/queries";
 import type { Metadata } from "next";
+import { DEFAULT_OG_IMAGE } from "@/lib/site";
+import JsonLd, { absUrl, breadcrumb } from "@/components/seo/JsonLd";
 
 export const revalidate = 0;
 
@@ -27,7 +29,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       title: `${umkm.nama} | ${sectionLabel} Kabola`,
       description: umkm.deskripsi ? umkm.deskripsi.slice(0, 155) : `Produk ${sectionLabel} dari Kabola, Alor NTT.`,
       url: `/umkm/${slug}`,
-      images: umkm.imageUrl ? [{ url: umkm.imageUrl, alt: umkm.nama }] : [],
+      images: [umkm.imageUrl ? { url: umkm.imageUrl, alt: umkm.nama } : DEFAULT_OG_IMAGE],
     },
   };
 }
@@ -83,6 +85,22 @@ export default async function UmkmDetail({ params }: { params: Promise<{ slug: s
 
   return (
     <main className="min-h-screen bg-sand">
+      <JsonLd
+        data={[
+          {
+            "@type": "LocalBusiness",
+            name: umkm.namaIkm || umkm.nama,
+            description: umkm.deskripsi,
+            image: absUrl(displayImage),
+            url: absUrl(`/umkm/${umkm.slug}`),
+            telephone: umkm.kontakWa ? `+${umkm.kontakWa}` : undefined,
+            priceRange: umkm.harga,
+            address: { "@type": "PostalAddress", addressLocality: "Kecamatan Kabola", addressRegion: "Kabupaten Alor, Nusa Tenggara Timur", addressCountry: "ID" },
+            makesOffer: { "@type": "Offer", itemOffered: { "@type": "Product", name: umkm.nama, image: absUrl(displayImage) } },
+          },
+          breadcrumb([{ name: "UMKM", path: "/umkm" }, { name: umkm.nama, path: `/umkm/${umkm.slug}` }]),
+        ]}
+      />
       <Navbar />
       
       <section className="pt-32 pb-16 md:pt-40 md:pb-24 dot-pattern">

@@ -18,6 +18,8 @@ import GaleriLightbox from "@/components/ui/GaleriLightbox";
 import { client } from "@/sanity/lib/client";
 import { wisataBySlugQuery, type Wisata } from "@/sanity/lib/queries";
 import type { Metadata } from "next";
+import { DEFAULT_OG_IMAGE } from "@/lib/site";
+import JsonLd, { absUrl, breadcrumb } from "@/components/seo/JsonLd";
 
 export const revalidate = 0;
 
@@ -40,7 +42,7 @@ export async function generateMetadata({
       title: `${wisata.nama} | Kegiatan Wisata Alor NTT`,
       description: wisata.deskripsi ? wisata.deskripsi.slice(0, 155) : `Kegiatan wisata ${wisata.nama}, Kabola Alor NTT.`,
       url: `/wisata/${slug}`,
-      images: wisata.imageUrl ? [{ url: wisata.imageUrl, alt: wisata.nama }] : [],
+      images: [wisata.imageUrl ? { url: wisata.imageUrl, alt: wisata.nama } : DEFAULT_OG_IMAGE],
     },
   };
 }
@@ -168,6 +170,21 @@ export default async function WisataDetail({
 
   return (
     <main className="min-h-screen bg-sand flex flex-col justify-between">
+      <JsonLd
+        data={[
+          {
+            "@type": "TouristAttraction",
+            name: wisata.nama,
+            description: wisata.deskripsi,
+            image: absUrl(wisata.imageUrl),
+            url: absUrl(`/wisata/${wisata.slug}`),
+            touristType: wisata.kategori,
+            hasMap: wisata.lokasiMaps,
+            address: { "@type": "PostalAddress", addressLocality: "Kecamatan Kabola", addressRegion: "Kabupaten Alor, Nusa Tenggara Timur", addressCountry: "ID" },
+          },
+          breadcrumb([{ name: "Wisata", path: "/wisata" }, { name: wisata.nama, path: `/wisata/${wisata.slug}` }]),
+        ]}
+      />
       <div>
         <Navbar />
 

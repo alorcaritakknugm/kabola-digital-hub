@@ -6,6 +6,7 @@ import Link from "next/link";
 import { client } from "@/sanity/lib/client";
 import { profilDesaQuery, type ProfilDesa } from "@/sanity/lib/queries";
 import type { Metadata } from "next";
+import { DEFAULT_OG_IMAGE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Kelurahan Kabola | Profil & Potensi Desa Alor NTT · KKN-PPM UGM 2026",
@@ -17,6 +18,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "/kelurahan-kabola" },
   openGraph: {
+    images: [DEFAULT_OG_IMAGE],
     title: "Kelurahan Kabola | Profil & Potensi Desa Alor NTT",
     description: "Profil Kelurahan Kabola sebagai pusat administrasi Kecamatan Kabola, Alor NTT.",
     url: "/kelurahan-kabola",
