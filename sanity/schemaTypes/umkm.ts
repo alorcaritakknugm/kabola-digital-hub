@@ -1,4 +1,5 @@
 import { defineField, defineType } from 'sanity'
+import { altField, faqField, seoDescriptionField } from './seoFields'
 
 export const umkm = defineType({
   name: 'umkm',
@@ -87,6 +88,7 @@ export const umkm = defineType({
       options: {
         hotspot: true,
       },
+      fields: [altField],
     }),
     defineField({
       name: 'kontakWa',
@@ -112,5 +114,7 @@ export const umkm = defineType({
       type: 'string',
       description: 'Isi nomor Sertifikat Halal atau status (Contoh: "ID5311000123456" atau "Ada"). Kosongkan jika tidak ada.',
     }),
+    faqField,
+    seoDescriptionField,
   ],
 })

@@ -64,12 +64,16 @@ export const umkmBySlugQuery = groq`*[_type == "umkm" && slug.current == $slug][
   deskripsi,
   harga,
   "imageUrl": foto.asset->url,
+  "imageAlt": foto.alt,
   kontakWa,
   kategori,
   jenis,
   nib,
   pirt,
-  halal
+  halal,
+  faq[]{ pertanyaan, jawaban },
+  seoDescription,
+  _updatedAt
 }`;
 
 // Query untuk mengambil semua Tempat Wisata
@@ -100,12 +104,17 @@ export const wisataBySlugQuery = groq`*[_type == "wisata" && slug.current == $sl
   highlights,
   namaPengelola,
   "imageUrl": foto.asset->url,
+  "imageAlt": foto.alt,
   "galleryUrls": galeri[].asset->url,
+  "galleryAlts": galeri[].alt,
   lokasiMaps,
   fasilitas,
   hargaTiket,
   durasiWisata,
-  kontakWa
+  kontakWa,
+  faq[]{ pertanyaan, jawaban },
+  seoDescription,
+  _updatedAt
 }`;
 
 // Query untuk mengambil Profil Desa berdasarkan tipe (kabola / pantedeere)
@@ -148,14 +157,19 @@ export const ceritaKabolaBySlugQuery = groq`*[_type == "ceritaKabola" && slug.cu
   kategori,
   deskripsi,
   "imageUrl": gambar.asset->url,
+  "imageAlt": gambar.alt,
   keteranganGambar,
   tag,
   konten[]{
     judulSection,
     isiSection,
     "fotoSection": fotoSection.asset->url,
+    "altFotoSection": fotoSection.alt,
     keteranganFotoSection
-  }
+  },
+  faq[]{ pertanyaan, jawaban },
+  seoDescription,
+  _updatedAt
 }`;
 
 // Query untuk mengambil semua Informasi Wisata (Artikel)
@@ -187,6 +201,7 @@ export const informasiWisataBySlugQuery = groq`*[_type == "informasiWisata" && s
   kategori,
   ringkasan,
   "fotoUtama": fotoUtama.asset->url,
+  "altFotoUtama": fotoUtama.alt,
   keteranganFotoUtama,
   tanggalDiperbarui,
   tags,
@@ -194,12 +209,29 @@ export const informasiWisataBySlugQuery = groq`*[_type == "informasiWisata" && s
     judulSection,
     isiSection,
     "fotoSection": fotoSection.asset->url,
+    "altFotoSection": fotoSection.alt,
     keteranganFotoSection
-  }
+  },
+  faq[]{ pertanyaan, jawaban },
+  seoDescription,
+  _updatedAt
 }`;
 
+export interface Faq {
+  pertanyaan: string;
+  jawaban: string;
+}
+
+/** Fields only projected by the *BySlug detail queries. */
+interface SeoContent {
+  faq?: Faq[] | null;
+  seoDescription?: string | null;
+  _updatedAt?: string;
+}
+
 // Result shapes of the projections above (image fields are projected to URLs).
-export interface Umkm {
+export interface Umkm extends SeoContent {
+  imageAlt?: string | null;
   _id: string;
   nama: string;
   namaIkm?: string;
@@ -216,7 +248,9 @@ export interface Umkm {
   halal?: string;
 }
 
-export interface Wisata {
+export interface Wisata extends SeoContent {
+  imageAlt?: string | null;
+  galleryAlts?: (string | null)[] | null;
   _id?: string;
   nama: string;
   slug: string;
@@ -251,10 +285,12 @@ export interface KontenSection {
   judulSection?: string | null;
   isiSection: string;
   fotoSection?: string | null;
+  altFotoSection?: string | null;
   keteranganFotoSection?: string | null;
 }
 
-export interface Cerita {
+export interface Cerita extends SeoContent {
+  imageAlt?: string | null;
   _id: string;
   judul: string;
   slug: string;
@@ -267,7 +303,8 @@ export interface Cerita {
   konten?: KontenSection[];
 }
 
-export interface InformasiWisata {
+export interface InformasiWisata extends SeoContent {
+  altFotoUtama?: string | null;
   _id: string;
   judul: string;
   subjudul?: string;

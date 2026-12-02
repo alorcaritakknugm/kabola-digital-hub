@@ -9,6 +9,7 @@ import { ceritaKabolaBySlugQuery, type Cerita, type KontenSection } from "@/sani
 import type { Metadata } from "next";
 import { DEFAULT_OG_IMAGE } from "@/lib/site";
 import JsonLd, { absUrl, breadcrumb } from "@/components/seo/JsonLd";
+import FaqSection, { faqJsonLd } from "@/components/seo/FaqSection";
 import { staticGastronomi } from "@/lib/data/staticGastronomi";
 
 export const revalidate = 0;
@@ -24,11 +25,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!cerita) return { title: "Cerita Kabola | Kabola Digital Hub" };
   return {
     title: `${cerita.judul} | Cerita Kabola · Alor NTT`,
-    description: cerita.subtitle
+    description: cerita.seoDescription || (cerita.subtitle
       ? `${cerita.subtitle} | Kabola Digital Hub, program KKN-PPM UGM 2026 Alor.`
       : cerita.deskripsi
         ? `${cerita.deskripsi.slice(0, 150)}...`
-        : `${cerita.judul}, cerita budaya dan tradisi Kabola, Alor NTT.`,
+        : `${cerita.judul}, cerita budaya dan tradisi Kabola, Alor NTT.`),
     keywords: [cerita.judul, "cerita Kabola", "budaya Alor", "KKN UGM Alor", cerita.tag || "", cerita.kategori || ""].filter(Boolean),
     alternates: { canonical: `/cerita-kabola/${slug}` },
     openGraph: {
@@ -36,7 +37,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       description: cerita.subtitle || (cerita.deskripsi ? cerita.deskripsi.slice(0, 150) : ""),
       url: `/cerita-kabola/${slug}`,
       type: "article",
-      images: [cerita.imageUrl ? { url: cerita.imageUrl, alt: cerita.judul } : DEFAULT_OG_IMAGE],
+      images: [cerita.imageUrl ? { url: cerita.imageUrl, alt: cerita.imageAlt || cerita.judul } : DEFAULT_OG_IMAGE],
     },
   };
 }
@@ -126,10 +127,12 @@ export default async function CeritaKabolaDetail({
             image: absUrl(displayImage),
             url: absUrl(`/cerita-kabola/${cerita.slug}`),
             inLanguage: "id",
+            dateModified: cerita._updatedAt,
             about: cerita.kategori,
             author: { "@type": "Organization", name: "Tim KKN-PPM UGM 2026 Kabola", url: "https://alorcarita.com" },
             publisher: { "@type": "Organization", name: "Kabola Digital Hub", url: absUrl("/") },
           },
+          ...faqJsonLd(cerita.faq),
           breadcrumb([{ name: "Cerita Kabola", path: "/cerita-kabola" }, { name: cerita.judul, path: `/cerita-kabola/${cerita.slug}` }]),
         ]}
       />
@@ -166,7 +169,7 @@ export default async function CeritaKabolaDetail({
               <div className="w-full rounded-3xl overflow-hidden shadow-xl shadow-kabola-teal/5 border border-kabola-teal/10 bg-slate-50">
                 <Image
                   src={displayImage}
-                  alt={cerita.judul}
+                  alt={cerita.imageAlt || cerita.judul}
                   width={0}
                   height={0}
                   sizes="(min-width: 1024px) 896px, 100vw"
@@ -205,7 +208,7 @@ export default async function CeritaKabolaDetail({
                         <div className="w-full rounded-2xl overflow-hidden border border-slate-100 shadow-sm bg-slate-50">
                           <Image
                             src={sec.fotoSection}
-                            alt={sec.judulSection || `Ilustrasi ${idx + 1}`}
+                            alt={sec.altFotoSection || sec.judulSection || `Ilustrasi ${idx + 1}`}
                             width={0}
                             height={0}
                             sizes="(min-width: 1024px) 896px, 100vw"
@@ -291,6 +294,8 @@ export default async function CeritaKabolaDetail({
 
         </div>
       </article>
+
+      <FaqSection items={cerita.faq} />
 
       <Footer />
     </main>
