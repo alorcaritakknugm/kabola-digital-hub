@@ -13,10 +13,11 @@ import {
 
 interface GaleriLightboxProps {
   images: string[];
+  alts?: (string | null)[] | null;
   title?: string;
 }
 
-export default function GaleriLightbox({ images, title = "Galeri Foto Kegiatan" }: GaleriLightboxProps) {
+export default function GaleriLightbox({ images, alts, title = "Galeri Foto Kegiatan" }: GaleriLightboxProps) {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
 
   const isOpen = selectedIndex !== null;
@@ -82,7 +83,7 @@ export default function GaleriLightbox({ images, title = "Galeri Foto Kegiatan" 
           >
             <Image
               src={url}
-              alt={`Foto ${index + 1}`}
+              alt={alts?.[index] || `${title} ${index + 1}`}
               fill
               className="object-cover transition-transform duration-500 group-hover:scale-105"
             />
@@ -154,7 +155,7 @@ export default function GaleriLightbox({ images, title = "Galeri Foto Kegiatan" 
               >
                 <Image
                   src={images[selectedIndex]}
-                  alt={`Foto ${selectedIndex + 1}`}
+                  alt={alts?.[selectedIndex] || `${title} ${selectedIndex + 1}`}
                   width={0}
                   height={0}
                   sizes="90vw"
@@ -183,7 +184,7 @@ export default function GaleriLightbox({ images, title = "Galeri Foto Kegiatan" 
                     : "border-white/20 opacity-50 hover:opacity-80"
                     }`}
                 >
-                  <Image src={url} alt={`Thumb ${idx + 1}`} fill className="object-cover" />
+                  <Image src={url} alt="" fill className="object-cover" />
                 </button>
               ))}
             </div>

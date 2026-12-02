@@ -9,6 +9,7 @@ import { umkmBySlugQuery, type Umkm } from "@/sanity/lib/queries";
 import type { Metadata } from "next";
 import { DEFAULT_OG_IMAGE } from "@/lib/site";
 import JsonLd, { absUrl, breadcrumb } from "@/components/seo/JsonLd";
+import FaqSection, { faqJsonLd } from "@/components/seo/FaqSection";
 
 export const revalidate = 0;
 
@@ -20,16 +21,16 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const sectionLabel = isNttMart ? "NTT Mart by Dekranasda Alor" : "UMKM Lokal";
   return {
     title: `${umkm.nama} | ${sectionLabel} Kabola · Alor NTT`,
-    description: umkm.deskripsi
+    description: umkm.seoDescription || (umkm.deskripsi
       ? `${umkm.deskripsi.slice(0, 155)}...`
-      : `${umkm.nama}, produk ${sectionLabel} dari Kecamatan Kabola, Alor NTT. ${umkm.harga ? `Harga: ${umkm.harga}.` : ""} Program KKN-PPM UGM 2026.`,
+      : `${umkm.nama}, produk ${sectionLabel} dari Kecamatan Kabola, Alor NTT. ${umkm.harga ? `Harga: ${umkm.harga}.` : ""} Program KKN-PPM UGM 2026.`),
     keywords: [umkm.nama, sectionLabel, "UMKM Alor", "produk lokal NTT", "KKN UGM Alor", umkm.kategori || ""].filter(Boolean),
     alternates: { canonical: `/umkm/${slug}` },
     openGraph: {
       title: `${umkm.nama} | ${sectionLabel} Kabola`,
       description: umkm.deskripsi ? umkm.deskripsi.slice(0, 155) : `Produk ${sectionLabel} dari Kabola, Alor NTT.`,
       url: `/umkm/${slug}`,
-      images: [umkm.imageUrl ? { url: umkm.imageUrl, alt: umkm.nama } : DEFAULT_OG_IMAGE],
+      images: [umkm.imageUrl ? { url: umkm.imageUrl, alt: umkm.imageAlt || umkm.nama } : DEFAULT_OG_IMAGE],
     },
   };
 }
@@ -98,6 +99,7 @@ export default async function UmkmDetail({ params }: { params: Promise<{ slug: s
             address: { "@type": "PostalAddress", addressLocality: "Kecamatan Kabola", addressRegion: "Kabupaten Alor, Nusa Tenggara Timur", addressCountry: "ID" },
             makesOffer: { "@type": "Offer", itemOffered: { "@type": "Product", name: umkm.nama, image: absUrl(displayImage) } },
           },
+          ...faqJsonLd(umkm.faq),
           breadcrumb([{ name: "UMKM", path: "/umkm" }, { name: umkm.nama, path: `/umkm/${umkm.slug}` }]),
         ]}
       />
@@ -115,7 +117,7 @@ export default async function UmkmDetail({ params }: { params: Promise<{ slug: s
             <div className="lg:col-span-5 space-y-6 lg:sticky lg:top-32">
               <div className="bg-white rounded-3xl p-4 border border-kabola-teal/10 shadow-xl shadow-kabola-teal/5">
                 <div className="relative aspect-[4/3] w-full rounded-2xl overflow-hidden bg-slate-50">
-                  <Image src={displayImage} alt={umkm.nama} fill className="object-cover" />
+                  <Image src={displayImage} alt={umkm.imageAlt || umkm.nama} fill className="object-cover" />
                   {umkm.kategori && (
                     <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-sm text-ocean-blue text-[10px] font-bold tracking-wider uppercase px-3 py-1.5 rounded-full z-20">
                       {formatKategoriLabel(umkm.kategori)}
@@ -213,6 +215,8 @@ export default async function UmkmDetail({ params }: { params: Promise<{ slug: s
           </div>
         </div>
       </section>
+
+      <FaqSection items={umkm.faq} />
 
       <Footer />
     </main>

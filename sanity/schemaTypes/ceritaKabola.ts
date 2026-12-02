@@ -1,4 +1,5 @@
 import { defineField, defineType } from 'sanity'
+import { altField, faqField, seoDescriptionField } from './seoFields'
 
 export const ceritaKabola = defineType({
   name: 'ceritaKabola',
@@ -65,6 +66,7 @@ export const ceritaKabola = defineType({
       type: 'image',
       description: 'Foto atau gambar yang mewakili cerita ini. Tampil sebagai header kartu. Disarankan rasio 4:3.',
       options: { hotspot: true },
+      fields: [altField],
     }),
     defineField({
       name: 'keteranganGambar',
@@ -101,6 +103,7 @@ export const ceritaKabola = defineType({
               title: 'Foto Ilustrasi Section (Opsional)',
               type: 'image',
               options: { hotspot: true },
+              fields: [altField],
             }),
             defineField({
               name: 'keteranganFotoSection',
@@ -112,5 +115,7 @@ export const ceritaKabola = defineType({
         },
       ],
     }),
+    faqField,
+    seoDescriptionField,
   ],
 })

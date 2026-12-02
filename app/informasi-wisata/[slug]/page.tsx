@@ -9,6 +9,7 @@ import { informasiWisataBySlugQuery, informasiWisataQuery, type InformasiWisata 
 import type { Metadata } from "next";
 import { DEFAULT_OG_IMAGE } from "@/lib/site";
 import JsonLd, { absUrl, breadcrumb } from "@/components/seo/JsonLd";
+import FaqSection, { faqJsonLd } from "@/components/seo/FaqSection";
 
 export const revalidate = 0;
 
@@ -28,6 +29,10 @@ async function getArticle(slug: string) {
         tanggalDiperbarui: sanityDoc.tanggalDiperbarui,
         tags: sanityDoc.tags,
         konten: sanityDoc.konten || [],
+        altFotoUtama: sanityDoc.altFotoUtama,
+        faq: sanityDoc.faq,
+        seoDescription: sanityDoc.seoDescription,
+        updatedAt: sanityDoc._updatedAt,
       };
     }
   } catch (e) {
@@ -47,14 +52,14 @@ export async function generateMetadata({
 
   return {
     title: `${item.judul} - ${item.subjudul || "Informasi Wisata Alor"} | Kabola Digital Hub`,
-    description: item.ringkasan,
+    description: item.seoDescription || item.ringkasan,
     keywords: [item.judul, item.kategori, "wisata Alor", "Kabola Alor NTT"],
     alternates: { canonical: `/informasi-wisata/${slug}` },
     openGraph: {
       title: `${item.judul} - Informasi Wisata Alor`,
       description: item.ringkasan,
       url: `/informasi-wisata/${slug}`,
-      images: [item.fotoUtama ? { url: item.fotoUtama, alt: item.judul } : DEFAULT_OG_IMAGE],
+      images: [item.fotoUtama ? { url: item.fotoUtama, alt: item.altFotoUtama || item.judul } : DEFAULT_OG_IMAGE],
     },
   };
 }
@@ -103,11 +108,12 @@ export default async function InformasiWisataDetail({
             image: absUrl(item.fotoUtama),
             url: absUrl(`/informasi-wisata/${item.slug}`),
             inLanguage: "id",
-            dateModified: item.tanggalDiperbarui,
+            dateModified: item.tanggalDiperbarui || item.updatedAt,
             keywords: item.tags?.join(", "),
             author: { "@type": "Organization", name: "Tim KKN-PPM UGM 2026 Kabola", url: "https://alorcarita.com" },
             publisher: { "@type": "Organization", name: "Kabola Digital Hub", url: absUrl("/") },
           },
+          ...faqJsonLd(item.faq),
           breadcrumb([{ name: "Informasi Wisata", path: "/informasi-wisata" }, { name: item.judul, path: `/informasi-wisata/${item.slug}` }]),
         ]}
       />
@@ -118,7 +124,7 @@ export default async function InformasiWisataDetail({
         <section className="relative h-[65vh] min-h-[440px] w-full bg-forest overflow-hidden">
           <Image
             src={item.fotoUtama}
-            alt={item.judul}
+            alt={item.altFotoUtama || item.judul}
             fill
             className="object-cover opacity-55"
             priority
@@ -183,7 +189,7 @@ export default async function InformasiWisataDetail({
                         <div className="w-full rounded-2xl overflow-hidden border border-slate-100 shadow-sm bg-slate-50">
                           <Image
                             src={sec.fotoSection}
-                            alt={sec.judulSection || `Ilustrasi ${idx + 1}`}
+                            alt={sec.altFotoSection || sec.judulSection || `Ilustrasi ${idx + 1}`}
                             width={0}
                             height={0}
                             sizes="(min-width: 1024px) 896px, 100vw"
@@ -246,6 +252,8 @@ export default async function InformasiWisataDetail({
           </div>
         </section>
       </div>
+
+      <FaqSection items={item.faq} />
 
       <Footer />
     </main>

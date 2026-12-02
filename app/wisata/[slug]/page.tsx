@@ -20,6 +20,7 @@ import { wisataBySlugQuery, type Wisata } from "@/sanity/lib/queries";
 import type { Metadata } from "next";
 import { DEFAULT_OG_IMAGE } from "@/lib/site";
 import JsonLd, { absUrl, breadcrumb } from "@/components/seo/JsonLd";
+import FaqSection, { faqJsonLd } from "@/components/seo/FaqSection";
 
 export const revalidate = 0;
 
@@ -33,16 +34,16 @@ export async function generateMetadata({
   if (!wisata) return { title: "Kegiatan Wisata | Kabola Digital Hub" };
   return {
     title: `${wisata.nama} | Kegiatan Wisata Alor NTT · Kabola Digital Hub`,
-    description: wisata.deskripsi
+    description: wisata.seoDescription || (wisata.deskripsi
       ? `${wisata.deskripsi.slice(0, 155)}...`
-      : `Temukan kegiatan wisata ${wisata.nama} di Kecamatan Kabola, Alor NTT. Program KKN-PPM UGM 2026.`,
+      : `Temukan kegiatan wisata ${wisata.nama} di Kecamatan Kabola, Alor NTT. Program KKN-PPM UGM 2026.`),
     keywords: [wisata.nama, "wisata Alor", "destinasi Kabola", "KKN UGM Alor", "Alor NTT"],
     alternates: { canonical: `/wisata/${slug}` },
     openGraph: {
       title: `${wisata.nama} | Kegiatan Wisata Alor NTT`,
       description: wisata.deskripsi ? wisata.deskripsi.slice(0, 155) : `Kegiatan wisata ${wisata.nama}, Kabola Alor NTT.`,
       url: `/wisata/${slug}`,
-      images: [wisata.imageUrl ? { url: wisata.imageUrl, alt: wisata.nama } : DEFAULT_OG_IMAGE],
+      images: [wisata.imageUrl ? { url: wisata.imageUrl, alt: wisata.imageAlt || wisata.nama } : DEFAULT_OG_IMAGE],
     },
   };
 }
@@ -182,6 +183,7 @@ export default async function WisataDetail({
             hasMap: wisata.lokasiMaps,
             address: { "@type": "PostalAddress", addressLocality: "Kecamatan Kabola", addressRegion: "Kabupaten Alor, Nusa Tenggara Timur", addressCountry: "ID" },
           },
+          ...faqJsonLd(wisata.faq),
           breadcrumb([{ name: "Wisata", path: "/wisata" }, { name: wisata.nama, path: `/wisata/${wisata.slug}` }]),
         ]}
       />
@@ -255,7 +257,7 @@ export default async function WisataDetail({
                   <div className="w-full rounded-2xl overflow-hidden bg-slate-50 border border-slate-100">
                     <Image
                       src={displayImage}
-                      alt={wisata.nama}
+                      alt={wisata.imageAlt || wisata.nama}
                       width={0}
                       height={0}
                       sizes="(min-width: 1024px) 896px, 100vw"
@@ -345,7 +347,7 @@ export default async function WisataDetail({
 
                 {/* Interactive Fullscreen Gallery */}
                 {wisata.galleryUrls && wisata.galleryUrls.length > 0 && (
-                  <GaleriLightbox images={wisata.galleryUrls} title="Galeri Foto Kegiatan" />
+                  <GaleriLightbox images={wisata.galleryUrls} alts={wisata.galleryAlts} title="Galeri Foto Kegiatan" />
                 )}
               </div>
 
@@ -420,6 +422,8 @@ export default async function WisataDetail({
           </div>
         </section>
       </div>
+
+      <FaqSection items={wisata.faq} />
 
       <Footer />
     </main>

@@ -1,4 +1,5 @@
 import { defineField, defineType } from 'sanity'
+import { altField, faqField, seoDescriptionField } from './seoFields'
 
 export const wisata = defineType({
   name: 'wisata',
@@ -76,13 +77,14 @@ export const wisata = defineType({
       options: {
         hotspot: true,
       },
+      fields: [altField],
     }),
     defineField({
       name: 'galeri',
       title: 'Galeri Foto Tambahan',
       type: 'array',
       description: 'Foto-foto tambahan yang tampil di bagian galeri halaman detail.',
-      of: [{ type: 'image', options: { hotspot: true } }],
+      of: [{ type: 'image', options: { hotspot: true }, fields: [altField] }],
     }),
     defineField({
       name: 'fasilitas',
@@ -100,5 +102,7 @@ export const wisata = defineType({
       type: 'url',
       description: 'Salin link berbagi dari Google Maps.',
     }),
+    faqField,
+    seoDescriptionField,
   ],
 })
